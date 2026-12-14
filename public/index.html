@@ -56,7 +56,8 @@ p{color:#536178;margin:8px 0 16px}
 .pick{position:relative;display:flex;gap:8px;align-items:center;text-align:left;font-size:14px;min-height:50px;border:2px solid transparent;border-radius:9px 9px 0 0;padding:7px 30px 7px 8px;width:100%}
 .pick+.pick{border-radius:0 0 9px 9px;margin-top:1px}
 .pick:disabled{color:#3d4a5e}.pick.tbd{color:#8b95a5;font-weight:500;font-size:13px}
-.mark{font:bold 11px/28px Arial,sans-serif;width:34px;color:#fff;border-radius:7px;text-align:center;flex-shrink:0}
+.mini{width:44px;height:36px;object-fit:contain;flex-shrink:0;margin:-4px 0}
+.hel{display:block;height:auto;filter:drop-shadow(0 6px 8px #14233e26)}
 .seed{font-size:12px;color:#7a8698;width:16px;text-align:right;flex-shrink:0}
 .chosen{background:#fff1e8!important;border-color:#fa6226!important;color:#9d300b!important}
 .chosen:after{content:"✓";position:absolute;right:6px;top:50%;margin-top:-10.5px;border-radius:50%;background:#eb5318;color:#fff;font:bold 14px/21px Arial;width:21px;text-align:center}
@@ -64,16 +65,16 @@ p{color:#536178;margin:8px 0 16px}
 .wrong{background:#f6eeee!important;border-color:#d9b3b3!important;color:#8d5a5a!important;text-decoration:line-through}.wrong:after{content:"✕";background:#b65252}
 .won{box-shadow:inset 4px 0 0 #13a36b}
 .champ{text-align:center;background:#ffe8bb;padding:16px;border-radius:14px;align-self:center;width:100%}
-.champ svg{width:96px;display:block;margin:6px auto}
+.champ .hel{width:150px;max-width:100%;margin:8px auto 4px}
 .champ strong{font-family:Impact,"Arial Black",sans-serif;font-size:22px;text-transform:uppercase}
 .swipe{display:none;font-size:13px;color:#6b778a;margin:-6px 0 10px}
 /* round pick cards */
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
 .game{display:grid;grid-template-columns:1fr 26px 1fr;align-items:center;text-align:center;margin-top:12px}
-.team{position:relative;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:5px;border:2px solid transparent;background:#f3f5f8;padding:12px 3px;min-height:118px;width:100%}
-.team svg{width:80px}
-.team.flip svg{transform:scaleX(-1)}.team.flip svg text{transform:translateX(86px) scaleX(-1)}
+.team{position:relative;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:6px;border:2px solid transparent;background:#f3f5f8;padding:14px 4px 12px;min-height:150px;width:100%}
+.team .hel{width:118px;max-width:90%}
 .team:disabled{color:#3d4a5e}
+.team.chosen:after{top:8px;right:8px;margin-top:0}
 .locked{font-size:13px;margin-top:10px;color:#6b778a}
 /* leaderboard */
 table{width:100%;text-align:right;border-collapse:collapse}
@@ -101,7 +102,7 @@ form .cta{width:100%}
 @media(min-width:901px){.tree{grid-auto-columns:minmax(0,1fr);overflow-x:visible}}
 @media(max-width:850px){.grid{grid-template-columns:1fr}.art{opacity:.35}.banner{padding:20px}.card{padding:14px}}
 @media(max-width:700px){.tree{grid-auto-columns:82%;gap:22px}.pair:after{right:-22px;width:22px}.swipe{display:block}}
-@media(max-width:570px){header>div,main,footer{padding-left:14px;padding-right:14px}main{padding-top:16px}.bar{height:60px}.brand{font-size:18px}.brand svg{width:30px}nav{gap:20px}nav button{font-size:14px}.art{opacity:.17;width:55%}.chips{display:grid;grid-template-columns:1fr 1fr}.bottom{font-size:13px;padding:12px}.cta{padding:12px 16px}.progress i{width:10px}.team{font-size:14px}.team svg{width:66px}.hide{display:none}article{padding:10px}td,th{font-size:13px;padding:12px 5px}}
+@media(max-width:570px){header>div,main,footer{padding-left:14px;padding-right:14px}main{padding-top:16px}.bar{height:60px}.brand{font-size:18px}.brand svg{width:30px}nav{gap:20px}nav button{font-size:14px}.art{opacity:.17;width:55%}.chips{display:grid;grid-template-columns:1fr 1fr}.bottom{font-size:13px;padding:12px}.cta{padding:12px 16px}.progress i{width:10px}.team{font-size:14px}.team .hel{width:96px}.hide{display:none}article{padding:10px}td,th{font-size:13px;padding:12px 5px}}
 @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
 </style>
 </head>
@@ -114,9 +115,7 @@ form .cta{width:100%}
 <script>
 {
 // ---------- Teams & look ----------
-const AB=['','G','U','ND','WF','TX','TN','M','BYU','IU','TT','I','BSU']
-const COL='8694aa ba0c2f cc0000 0c2340 1d1d1b bf5700 ff8200 005030 002e5d 990000 cc0000 1a1a1a 0033a0'.split(' ')
-const TXT=['','#fff','#fff','#c99700','#9e7e38','#fff','#fff','#f47321','#fff','#fff','#fff','#ffcd00','#fff']
+const HF=['','georgia','utah','notre-dame','wake-forest','texas','tennessee','miami','byu','indiana','texas-tech','iowa','boise-state']
 const R=['First round','Quarterfinals','Semifinals','Championship'],RI=[[0,1,2,3],[4,5,6,7],[8,9],[10]]
 const $=id=>document.getElementById(id)
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';')
@@ -128,11 +127,10 @@ const when=ms=>new Date(ms).toLocaleString('en-US',{...MT,weekday:'short',month:
 const day=ms=>new Date(ms).toLocaleString('en-US',{...MT,month:'short',day:'numeric'})
 
 function helmet(t){
-  if(!t)return '<svg viewBox="0 0 120 88" aria-hidden="true"><path d="M13 63C-3 31 18 4 51 4Q91 4 97 42L75 45L65 78L26 73Z" fill="#dfe4ea" stroke="#b7c0cc" stroke-width="3" stroke-dasharray="6 5"/><text x="47" y="52" text-anchor="middle" fill="#9aa5b4" font-family="Georgia" font-weight="bold" font-size="28">?</text></svg>'
-  let a=AB[t],fs=a.length>2?19:a.length>1?24:30
-  return '<svg viewBox="0 0 120 88" aria-hidden="true"><path d="M13 63C-3 31 18 4 51 4Q91 4 97 42L75 45L65 78L26 73Z" fill="#'+COL[t]+'" stroke="#14233e" stroke-width="3"/><path d="M47 5Q52 30 49 74" stroke="'+TXT[t]+'" stroke-width="5" fill="none" opacity=".55"/><path d="M20 30Q38 0 76 17Q45 11 20 30" fill="#fff" opacity=".32"/><path d="M70 51L101 52L112 78L86 82L60 66M79 54L84 80M73 65H106" stroke="#8596ab" stroke-width="5" stroke-linejoin="round" fill="none"/><circle cx="63" cy="63" r="5" fill="#e2eaf3"/><text x="31" y="55" text-anchor="middle" fill="'+TXT[t]+'" font-family="Georgia" font-weight="bold" font-size="'+fs+'">'+a+'</text></svg>'
+  if(!t)return '<svg class="hel" viewBox="0 0 120 98" aria-hidden="true"><path d="M13 70C-3 36 18 6 52 6Q93 6 99 46L77 50L67 86L27 81Z" fill="#e3e7ec" stroke="#b7c0cc" stroke-width="3" stroke-dasharray="6 5"/><text x="48" y="58" text-anchor="middle" fill="#9aa5b4" font-family="Georgia" font-weight="bold" font-size="28">?</text></svg>'
+  return '<img class="hel" src="/helmets/'+HF[t]+'.webp" alt="" width="360" height="293" decoding="async">'
 }
-const mark=t=>'<span class="mark" style="background:#'+COL[t]+';color:'+TXT[t]+'">'+AB[t]+'</span>'
+const mark=t=>'<img class="mini" src="/helmets/'+HF[t]+'.webp" alt="" width="44" height="36" decoding="async">'
 const brand='<div class="brand"><svg viewBox="0 0 50 38" aria-hidden="true"><path fill="#ff713e" d="M0 20L17 1H50L31 22H19L11 33H0L22 8H17L6 20Z"/><path fill="#fff" d="M24 26H35L29 34H18Z"/></svg>Fourth <b>&amp;</b> Goal</div>'
 const ball='<svg class="art" viewBox="0 0 320 160" aria-hidden="true"><g transform="rotate(-28 160 80)"><path d="M5 60H86M30 90H86M0 110H91" stroke="#ff7539" stroke-width="7"/><path d="M68 81Q164 -38 292 81Q178 197 68 81" fill="#ff733b" stroke="#101f39" stroke-width="6"/><path d="M110 44V117M250 47V115" stroke="#fff6df" stroke-width="13"/><path d="M71 81H289" stroke="#a83514" stroke-width="3"/><path d="M143 80H217M153 69V91M171 69V91M189 69V91M207 69V91" stroke="#fff6df" stroke-width="7" stroke-linecap="round"/></g></svg>'
 const hero=(k,title,sub)=>'<div class="banner"><small>'+k+'</small><h1>'+title+'</h1><p>'+sub+'</p>'+ball+'</div>'
@@ -230,7 +228,7 @@ function viewRounds(){
     let state=g.winner?(pick?(pick==g.winner?'<span class="note">✓ Correct · +'+S.points[i]+'</span>':'<span class="warn">✕ Missed</span>'):'Final'):g.started?'Locked · in progress':g.matchup?'Locks '+when(g.kickoff):'Waiting on earlier games'
     return '<div class="card"><div class="row"><strong>'+when(g.kickoff)+'</strong><small>'+esc(g.name.replace('First round · ',''))+' · '+S.points[i]+' pt'+(S.points[i]>1?'s':'')+'</small></div><div class="game">'
       +m.map((t,k)=>{let cls=pick&&pick==t?'chosen':'';if(g.winner&&pick==t)cls=g.winner==t?'chosen right':'chosen wrong'
-        return '<button class="team '+cls+(k?' flip':'')+'" aria-pressed="'+(pick==t)+'" '+(t&&g.matchup&&!g.started?'onclick="pickR('+i+','+t+')"':'disabled')+'>'+helmet(t)+'<span>'+(t?t+' '+esc(S.teams[t])+(g.winner==t?' 🏆':''):'TBD')+'</span></button>'}).join('<small>vs</small>')
+        return '<button class="team '+cls+'" aria-pressed="'+(pick==t)+'" '+(t&&g.matchup&&!g.started?'onclick="pickR('+i+','+t+')"':'disabled')+'>'+helmet(t)+'<span>'+(t?t+' '+esc(S.teams[t])+(g.winner==t?' 🏆':''):'TBD')+'</span></button>'}).join('<small>vs</small>')
       +'</div><div class="locked">'+state+'</div></div>'}).join('')
   let canFill=e.bracket&&ix.some(i=>{let g=S.games[i];return g.matchup&&!g.started&&!rp[i]&&g.matchup.includes(e.bracket[i])})
   return hero('Round picks · 28 possible',R[round],sub)+chips+'<div class="grid">'+cards+'</div>'
