@@ -10,8 +10,9 @@ Brackets stay hidden until the first kickoff. Each round pick is revealed when i
 Late joiners can still play the round picks.
 
 ## Running the pool (you)
+- **Results fill in automatically from ESPN** a few minutes after each game ends. The site checks every 5 minutes and whenever someone visits. To turn this off, set `AUTO_RESULTS=off` on the service.
 - Open `https://YOUR-SITE/#admin` and enter your admin password.
-- After each game, tap the winner and press **Save results**. New matchups open for round picks right away.
+- To fix a mistake, tap the winner and press **Save results**. A winner you enter by hand is never overwritten.
 - Under **Entries**, you can reset a forgotten PIN or remove a duplicate.
 
 ## Deploying on Render

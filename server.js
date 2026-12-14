@@ -23,6 +23,8 @@ const GAMES = [
   { name: 'Semifinal', kickoff: '2027-01-15T00:30:00Z' },
   { name: 'National Championship', kickoff: '2027-01-26T00:30:00Z' }
 ]
+// ESPN team ids, same order as TEAMS (used to read final scores automatically).
+const ESPN_IDS = [null, '61', '254', '87', '154', '251', '2633', '2390', '252', '84', '2641', '2294', '68']
 const POINTS = [1, 1, 1, 1, 2, 2, 2, 2, 4, 4, 8]
 const BRACKET_WEIGHT = 2, ROUND_WEIGHT = 1
 const BRACKET_LOCK = Math.min(...GAMES.map(g => Date.parse(g.kickoff)))
@@ -106,6 +108,63 @@ function publicEntry(e, results) {
 }
 const own = e => ({ name: e.name, bracket: e.bracket, rounds: e.rounds || {} })
 
+// ---------- Automatic results from ESPN ----------
+// For every game that has kicked off with no winner yet, read ESPN's scoreboard for that day and
+// record the winner once the game is final. A winner entered by the admin is never overwritten.
+const ESPN_BASE = process.env.ESPN_BASE || 'https://site.api.espn.com/apis/site/v2/sports/football/college-football/scoreboard'
+const auto = { on: process.env.AUTO_RESULTS !== 'off', lastCheck: 0, lastUpdate: 0, lastError: '' }
+const etDay = ms => new Date(ms - 5 * 3600e3).toISOString().slice(0, 10).replace(/-/g, '')
+let syncing = null
+async function syncResults() {
+  if (!auto.on) return
+  if (syncing) return syncing
+  syncing = (async () => {
+    const days = {}
+    const scoreboard = async day => {
+      if (!days[day]) {
+        const r = await fetch(ESPN_BASE + '?dates=' + day + '&limit=300', { signal: AbortSignal.timeout(10000) })
+        if (!r.ok) throw new Error('ESPN answered ' + r.status)
+        days[day] = (await r.json()).events || []
+      }
+      return days[day]
+    }
+    try {
+      const results = (await store.results()).slice()
+      let changed = false
+      for (let i = 0; i < 11; i++) { // in order: a winner can set up the next game's matchup
+        if (results[i] || !started(i)) continue
+        const m = matchup(results, i); if (!m) continue
+        const want = m.map(t => ESPN_IDS[t]).sort().join()
+        const ko = Date.parse(GAMES[i].kickoff)
+        let winner = 0
+        for (const day of [etDay(ko), etDay(ko + 864e5)]) { // also the next day, in case of a delay
+          for (const e of await scoreboard(day)) {
+            const c = e.competitions && e.competitions[0], teams = c ? c.competitors || [] : []
+            if (teams.map(x => String(x.team && x.team.id)).sort().join() !== want) continue
+            if (!(e.status && e.status.type && e.status.type.completed)) continue
+            const w = teams.find(x => x.winner === true)
+            if (w) winner = ESPN_IDS.indexOf(String(w.team.id))
+          }
+          if (winner) break
+        }
+        if (winner > 0 && m.includes(winner)) { results[i] = winner; changed = true }
+      }
+      if (changed) {
+        const fresh = await store.results() // the admin may have saved meanwhile: fill only empty games
+        const merged = fresh.map((t, i) => t || results[i])
+        if (validResults(merged)) { await store.setResults(merged); auto.lastUpdate = now(); console.log('ESPN results updated:', merged.join(',')) }
+      }
+      auto.lastError = ''
+    } catch (err) { auto.lastError = String(err.message || err); console.error('ESPN check failed:', auto.lastError) }
+    auto.lastCheck = now()
+  })().finally(() => { syncing = null })
+  return syncing
+}
+// Is any game past kickoff still missing a winner?
+async function pending() { const r = await store.results(); return GAMES.some((g, i) => started(i) && !r[i] && matchup(r, i)) }
+async function maybeSync() { if (auto.on && Date.now() - lastSyncWall > 120e3 && await pending()) { lastSyncWall = Date.now(); await syncResults() } }
+let lastSyncWall = 0
+
 // ---------- API ----------
 const app = express()
 app.disable('x-powered-by')
@@ -118,12 +177,13 @@ const serial = fn => (req, res) => { chain = chain.then(() => fn(req, res)).catc
 const get = fn => (req, res) => fn(req, res).catch(err => { console.error(err); fail(res, 'Server error. Try again.', 500) })
 
 app.get('/api/state', get(async (req, res) => {
+  await Promise.race([maybeSync().catch(() => {}), new Promise(r => setTimeout(r, 4000))]) // a visit also checks ESPN, but never waits long
   const results = await store.results()
   const list = (await store.entries()).map(e => publicEntry(e, results)).sort((a, b) => b.total - a.total || b.bracketPts - a.bracketPts || a.name.localeCompare(b.name))
   res.set('Cache-Control', 'no-store').json({
     now: now(), bracketLock: BRACKET_LOCK, teams: TEAMS, points: POINTS, weights: { bracket: BRACKET_WEIGHT, rounds: ROUND_WEIGHT },
     games: GAMES.map((g, i) => ({ name: g.name, kickoff: Date.parse(g.kickoff), started: started(i), matchup: matchup(results, i), winner: results[i] || 0 })),
-    results, entries: list
+    results, auto: { on: auto.on, lastCheck: auto.lastCheck, lastUpdate: auto.lastUpdate, error: auto.lastError }, entries: list
   })
 }))
 
@@ -197,5 +257,9 @@ app.post('/api/admin/pin', serial(async (req, res) => {
 }))
 
 const port = process.env.PORT || 3000
-store.init().then(() => app.listen(port, () => console.log('Playoff pool on port ' + port + (process.env.DATABASE_URL ? ' (Postgres)' : ' (local file — entries reset on Render restarts; set DATABASE_URL)'))))
+store.init().then(() => app.listen(port, () => {
+  setInterval(() => { maybeSync().catch(() => {}) }, 5 * 60e3)
+  maybeSync().catch(() => {})
+  console.log('Playoff pool on port ' + port + (process.env.DATABASE_URL ? ' (Postgres)' : ' (local file — entries reset on Render restarts; set DATABASE_URL)') + (auto.on ? ' · ESPN results on' : ''))
+}))
   .catch(err => { console.error('Could not start:', err); process.exit(1) })

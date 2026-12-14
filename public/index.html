@@ -209,7 +209,7 @@ function drawHow(){
     +'<li><b>Join</b> with your name and a 4-digit PIN. Use the same name and PIN on any device.</li>'
     +'<li><b>Full bracket:</b> pick all 11 games through the title game before the first kickoff ('+when(S.bracketLock)+'). Correct picks earn 1, 2, 4 and 8 points by round, <b>doubled</b>. That’s '+maxB+' points max.</li>'
     +'<li><b>Round-by-round:</b> once each matchup is set, pick the winner before that game kicks off. Same 1-2-4-8 points, not doubled: '+maxR+' points max.</li>'
-    +'<li><b>Total</b> = bracket points + round points ('+(maxB+maxR)+' max). Ties are broken by bracket points.</li>'
+    +'<li><b>Results</b> come in automatically from ESPN shortly after each game ends.</li><li><b>Total</b> = bracket points + round points ('+(maxB+maxR)+' max). Ties are broken by bracket points.</li>'
     +'<li>Missed the bracket deadline? You can still join and play the round picks.</li>'
     +'</ol></div><h3 style="margin-top:22px">Schedule</h3>'
     +'<div class="games">'+S.games.map(g=>'<div class="game"><div class="meta"><span>'+esc(g.name)+'</span><span>'+(g.winner?'Final':g.started?'Kicked off':'')+'</span></div>'+when(g.kickoff)+(g.matchup?'<br><b>'+S.teams[g.matchup[0]]+'</b> vs <b>'+S.teams[g.matchup[1]]+'</b>':'')+'</div>').join('')+'</div>'
@@ -219,7 +219,8 @@ function drawAdmin(){
   if(!adminPw)return '<h2>Admin</h2><form class="card form" onsubmit="event.preventDefault();adminLogin()"><label style="grid-column:1/3">Admin password<input id="apw" type="password" autocomplete="current-password"></label><button class="go">Open</button></form>'
   if(!adminRes)adminRes=S.results.slice()
   let changed=adminRes.join()!=S.results.join()
-  return '<h2>Admin · results</h2><p>Tap each winner as games finish, then Save. Changing an earlier winner clears games that depended on it.</p>'
+  let a=S.auto||{}
+  return '<h2>Admin · results</h2><p>'+(a.on?'Winners fill in automatically from ESPN a few minutes after each game ends'+(a.lastCheck?' (last checked '+when(a.lastCheck)+')':'')+'. '+(a.error?'<b style="color:var(--red)">Last ESPN check failed: '+esc(a.error)+'.</b> ':'')+'You only need this page to fix a mistake: ':'')+'Tap each winner, then Save. Changing an earlier winner clears games that depended on it.</p>'
     +bracketHTML(adminRes,{edit:true,onPick:'pickResult',mode:'results'})
     +'<div class="row" style="margin-top:14px"><span>'+adminRes.filter(Boolean).length+' / 11 decided'+(changed?' · <b>unsaved</b>':'')+'</span><button class="go push" onclick="saveResults()" '+(changed?'':'disabled')+'>Save results</button></div>'
     +'<h2 style="margin-top:30px">Entries · '+S.entries.length+'</h2><p>Reset a forgotten PIN or remove a duplicate.</p>'
