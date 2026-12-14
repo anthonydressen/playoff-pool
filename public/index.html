@@ -5,245 +5,305 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Fourth & Goal • Playoff Pool</title>
 <meta name="description" content="College Football Playoff pool: pick a full bracket, then pick each game round by round.">
+<meta name="theme-color" content="#11223f">
 <style>
-:root{color-scheme:dark;--bg:#10191c;--card:#1a2629;--btn:#243236;--line:#354243;--ink:#f5f5ee;--dim:#afbfbe;--lime:#c7fa59;--red:#ff8a8a}
 *{box-sizing:border-box;min-width:0}
-body{margin:0 auto;background:var(--bg);color:var(--ink);font:16px/1.5 Arial,Helvetica,sans-serif;max-width:1240px;padding:0 4% 60px;overflow-x:clip}
-header,nav,.line,.row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
-header{padding:22px 0;border-bottom:1px solid var(--line);font-weight:900;letter-spacing:1px}
-header .me{margin-left:auto;font-weight:400;letter-spacing:0;color:var(--dim);font-size:14px}
-button,input{font:inherit;color:inherit;background:var(--btn);padding:12px 14px;border:none;border-radius:8px;font-weight:bold;min-height:44px}
-input{font-weight:400;font-size:16px;width:100%}
-button{cursor:pointer}button:hover:not(:disabled){outline:1px solid var(--lime)}button:focus-visible,input:focus-visible{outline:2px solid var(--lime);outline-offset:2px}
-button:disabled{cursor:default}
-.go{background:var(--lime);color:#102020}.ghost{background:none;color:var(--dim);font-weight:400}.del{background:none;color:var(--red);font-weight:400}
-h1{font:italic 900 clamp(40px,7vw,80px)/1 Arial,Helvetica,sans-serif;letter-spacing:-.05em;margin:12px 0}
-h2{font-size:24px;margin:8px 0 4px}
-b,.kicker{color:var(--lime)}
-.kicker,h3{font:bold 12px Arial,sans-serif;letter-spacing:1.4px;text-transform:uppercase}
-.hero{padding:30px 0 26px;background:repeating-linear-gradient(105deg,transparent 0 28px,#ffffff0a 29px 30px)}
-.hero p{margin:0;color:var(--dim)}
-nav{border-bottom:1px solid #394643;margin-bottom:20px;gap:0}
-nav button{color:#adbab9;background:none;border-radius:0;border-bottom:3px solid transparent}
-nav button.active{border-color:var(--lime);color:#fff}
-p{color:var(--dim)}
-.card{margin-top:18px;padding:18px;background:var(--card);border-radius:12px}
-.line{margin-top:10px;padding:14px 16px;background:var(--card);border-radius:12px}
-.push{margin-left:auto}
-#notice{position:sticky;bottom:12px;margin:16px 0 0;padding:0;color:var(--lime);font-weight:bold;z-index:5}#notice:not(:empty){padding:12px 16px;background:#0b1214;border:1px solid var(--line);border-radius:10px;box-shadow:0 6px 24px #0008}
-#notice.err{color:var(--red)}
-.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:26px;margin-top:10px}
-.round{display:flex;flex-direction:column}
-.slot{flex:1;display:grid;align-content:center;position:relative;min-height:112px}
-.slot:after{content:"";position:absolute;right:-26px;width:26px;height:1px;background:#475554;top:50%}
-.round:last-child .slot:after{display:none}
-.team{text-align:left;display:flex;align-items:center;gap:9px;border-radius:7px 7px 0 0;padding:10px;width:100%}
-.team+.team{border-radius:0 0 7px 7px;border-top:1px solid var(--bg)}
-.seed{font:12px monospace;width:18px;color:#abb8b9}
-.chip{width:11px;height:20px;border-radius:3px;transform:skew(-12deg);flex:none}
-.picked{background:var(--lime);color:#102020}.picked .seed{color:inherit}
-.wrong{opacity:.55;text-decoration:line-through}
-.empty{color:#839092;font-weight:400;background:var(--card)}
-h3{display:flex;justify-content:space-between;margin:0 0 4px}
-.games{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px;margin-top:10px}
-.game{background:var(--card);border-radius:12px;padding:14px}
-.game .meta{font-size:13px;color:var(--dim);margin-bottom:8px;display:flex;justify-content:space-between;gap:8px}
-.board .line{gap:10px}
-.rank{width:34px;color:var(--lime);font-weight:900}
-.who{flex:1 1 140px;text-align:left;background:none;padding:6px 0;min-height:0}
-.who small{display:block;color:var(--dim);font-weight:400;font-size:13px}
-.pts{font:900 22px Arial;margin-left:auto}
-.pts small{font:400 12px Arial;color:var(--dim)}
-.form{display:grid;grid-template-columns:2fr 1fr auto;gap:10px;align-items:end;max-width:640px}
-label{font-size:13px;color:var(--dim);display:grid;gap:4px}
-.how li{margin:6px 0;color:var(--dim)}
-@media(max-width:850px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.slot:after{display:none}}
-@media(max-width:580px){.grid{display:block}nav button{padding:10px 8px;font-size:15px}.slot{min-height:100px}.form{grid-template-columns:1fr 1fr}.form button{grid-column:1/-1}}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+body{margin:0;background:#f4f3ed;color:#14233e;font:16px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+header{background:#11223f;color:#fff}
+header>div,main,footer{max-width:1150px;margin:auto;padding:0 24px}
+.bar,.row,nav,.chips,.brand{display:flex;align-items:center;gap:12px}
+.bar,.row{justify-content:space-between}
+.bar{height:74px}
+.brand,h1,h2,.big{font-family:Impact,"Arial Black",sans-serif;letter-spacing:-.02em;text-transform:uppercase}
+.brand{font-size:23px;transform:skew(-8deg);gap:6px}.brand b{color:#ff723c}.brand svg{width:43px;margin-right:6px}
+button,input{font:inherit;color:inherit;border:0;border-radius:10px;padding:12px;background:#fff}
+button{font-weight:700;cursor:pointer;min-height:44px}button:hover:enabled{filter:brightness(.95)}button:disabled{cursor:default}
+button:focus-visible,input:focus-visible{outline:3px solid #4388ff;outline-offset:2px}
+.bare{background:transparent;padding:10px 0}
+nav{gap:32px;overflow-x:auto}
+nav button{background:transparent;color:#b4bed1;border-radius:0;border-bottom:4px solid transparent;padding:14px 0;white-space:nowrap}
+nav .on{color:#fff;border-color:#ff713e}
+main{padding-top:28px;padding-bottom:20px}
+h1{font-size:clamp(34px,5vw,58px);margin:6px 0;line-height:1.05;transform:skew(-6deg)}
+h2{font-size:26px;margin:4px 0 12px;line-height:1.1}
+small,.label{font-weight:800;text-transform:uppercase;letter-spacing:.09em;font-size:12px;color:#54647b}
+p{color:#536178;margin:8px 0 16px}
+.banner{position:relative;overflow:hidden;border-radius:18px;background:#193962;color:#fff;padding:25px 30px;margin-bottom:22px;isolation:isolate}
+.banner:after{content:"";position:absolute;inset:0 0 0 45%;background:repeating-linear-gradient(110deg,transparent 0 62px,#ffffff12 63px 65px);z-index:-2}
+.banner small{color:#ff996b}.banner p{margin-bottom:0;color:#edf3ff}.banner b{color:#ffb38f}
+.art{position:absolute;right:3%;top:0;height:105%;width:33%;z-index:-1}
+.chips{gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.chips button{background:transparent;font-size:14px;padding:9px 14px}
+.chips .sel{background:#142846;color:#fff}
+.chips .done:after{content:" ✓";color:#ff8a52}
+.card,article,form{background:#fff;border:1px solid #dce0e5;border-radius:16px;padding:19px;box-shadow:0 3px 0 #13244508}
+.cta{background:#ff6832;color:#101f38;padding:14px 22px}
+.cta:disabled{background:#e4ded6;color:#8a8f98}
+.ghost{background:#e9edf2}
+.bottom{position:sticky;bottom:10px;margin-top:18px;padding:12px 18px;background:#11223f;color:#fff;border-radius:14px;box-shadow:0 8px 26px #101a3433;z-index:3;gap:14px;flex-wrap:wrap}
+.bottom small{color:#c1cde2}
+.progress{display:flex;gap:4px;margin-top:6px}.progress i{height:5px;width:18px;border-radius:6px;background:#485972}.progress .fill{background:#ff8045}
+.note{color:#087654;font-weight:700}.warn{color:#b3361b;font-weight:700}
+/* bracket: rounds run left to right; on phones it scrolls sideways one round at a time */
+.tree{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(220px,1fr);gap:26px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-left:2px;padding:4px 2px 12px;margin:0 -2px;overscroll-behavior-x:contain}
+.col{display:flex;flex-direction:column;scroll-snap-align:start}
+.col>.row{margin-bottom:8px}
+.slots{flex:1;display:flex;flex-direction:column;justify-content:space-around;gap:14px}
+.pair{position:relative;display:grid}
+.pair:after{content:"";position:absolute;right:-26px;width:26px;top:50%;border-top:2px solid #c1c7d0}
+.col.last .pair:after{display:none}
+.gname{font-size:11px;font-weight:700;color:#7a8698;margin:0 0 3px 2px;text-transform:uppercase;letter-spacing:.06em}
+.pick{position:relative;display:flex;gap:8px;align-items:center;text-align:left;font-size:14px;min-height:50px;border:2px solid transparent;border-radius:9px 9px 0 0;padding:7px 30px 7px 8px;width:100%}
+.pick+.pick{border-radius:0 0 9px 9px;margin-top:1px}
+.pick:disabled{color:#3d4a5e}.pick.tbd{color:#8b95a5;font-weight:500;font-size:13px}
+.mark{font:bold 11px/28px Arial,sans-serif;width:34px;color:#fff;border-radius:7px;text-align:center;flex-shrink:0}
+.seed{font-size:12px;color:#7a8698;width:16px;text-align:right;flex-shrink:0}
+.chosen{background:#fff1e8!important;border-color:#fa6226!important;color:#9d300b!important}
+.chosen:after{content:"✓";position:absolute;right:6px;top:50%;margin-top:-10.5px;border-radius:50%;background:#eb5318;color:#fff;font:bold 14px/21px Arial;width:21px;text-align:center}
+.right{background:#e6f6ef!important;border-color:#13a36b!important;color:#075e3e!important}.right:after{background:#13a36b}
+.wrong{background:#f6eeee!important;border-color:#d9b3b3!important;color:#8d5a5a!important;text-decoration:line-through}.wrong:after{content:"✕";background:#b65252}
+.won{box-shadow:inset 4px 0 0 #13a36b}
+.champ{text-align:center;background:#ffe8bb;padding:16px;border-radius:14px;align-self:center;width:100%}
+.champ svg{width:96px;display:block;margin:6px auto}
+.champ strong{font-family:Impact,"Arial Black",sans-serif;font-size:22px;text-transform:uppercase}
+.swipe{display:none;font-size:13px;color:#6b778a;margin:-6px 0 10px}
+/* round pick cards */
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.game{display:grid;grid-template-columns:1fr 26px 1fr;align-items:center;text-align:center;margin-top:12px}
+.team{position:relative;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:5px;border:2px solid transparent;background:#f3f5f8;padding:12px 3px;min-height:118px;width:100%}
+.team svg{width:80px}
+.team.flip svg{transform:scaleX(-1)}.team.flip svg text{transform:translateX(86px) scaleX(-1)}
+.team:disabled{color:#3d4a5e}
+.locked{font-size:13px;margin-top:10px;color:#6b778a}
+/* leaderboard */
+table{width:100%;text-align:right;border-collapse:collapse}
+td,th{padding:15px 8px;border-bottom:1px solid #e7ebef}
+td:first-child,th:first-child{text-align:left}
+th{font-size:13px;color:#54647b}
+tr.me td{background:#fff2e7}
+tr.tap{cursor:pointer}tr.tap:hover td{background:#f6f7f9}
+.rank{display:inline-block;width:28px;color:#ff6832;font-family:Impact,"Arial Black",sans-serif}
+td small{display:block;text-transform:none;letter-spacing:0;font-weight:500;font-size:13px}
+footer{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-top:18px;padding-bottom:26px;color:#56647b;font-size:13px}
+dialog{border:0;border-radius:18px;padding:24px;color:inherit;width:min(94%,560px);max-height:88vh}
+dialog::backdrop{background:#08183299}
+dialog.wide{width:min(96%,1100px)}
+form{max-width:420px;margin:30px auto;padding:28px}
+label{display:block;font-weight:700;font-size:14px}
+input{background:#eef2f7;width:100%;margin:7px 0 16px;font-size:16px}
+form .cta{width:100%}
+.toast{position:fixed;left:50%;top:14px;transform:translateX(-50%);background:#14233e;color:#fff;padding:12px 18px;border-radius:12px;font-weight:700;box-shadow:0 8px 26px #0005;z-index:10;max-width:92vw;text-align:center}
+.toast.err{background:#a32b14}
+.toast:empty{display:none}
+.adminrow{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:10px 0;border-bottom:1px solid #e7ebef}
+.adminrow span{flex:1 1 160px}.adminrow input{width:110px;margin:0}
+.del{background:transparent;color:#b3361b}
+@media(min-width:901px){.tree{grid-auto-columns:minmax(0,1fr);overflow-x:visible}}
+@media(max-width:850px){.grid{grid-template-columns:1fr}.art{opacity:.35}.banner{padding:20px}.card{padding:14px}}
+@media(max-width:700px){.tree{grid-auto-columns:82%;gap:22px}.pair:after{right:-22px;width:22px}.swipe{display:block}}
+@media(max-width:570px){header>div,main,footer{padding-left:14px;padding-right:14px}main{padding-top:16px}.bar{height:60px}.brand{font-size:18px}.brand svg{width:30px}nav{gap:20px}nav button{font-size:14px}.art{opacity:.17;width:55%}.chips{display:grid;grid-template-columns:1fr 1fr}.bottom{font-size:13px;padding:12px}.cta{padding:12px 16px}.progress i{width:10px}.team{font-size:14px}.team svg{width:66px}.hide{display:none}article{padding:10px}td,th{font-size:13px;padding:12px 5px}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
 </style>
 </head>
 <body>
-<header><b>◈</b> FOURTH & GOAL <span class="me" id="me"></span></header>
-<section class="hero"><div class="kicker">College football &nbsp;/&nbsp; 2026–27</div><h1>PLAYOFF POOL</h1><p>Full bracket counts double · plus round-by-round picks · one champion</p></section>
-<nav id="tabs"></nav>
-<main id="view"><p>Loading the pool…</p></main>
-<p id="notice" role="status"></p>
+<header><div id="top"></div></header>
+<main id="app"><p>Loading the pool…</p></main>
+<footer><span id="foot">Fourth &amp; Goal · 2026–27 College Football Playoff</span><button class="bare" onclick="rules()">Scoring &amp; rules</button></footer>
+<dialog id="modal"></dialog>
+<div id="toast" class="toast" role="status"></div>
 <script>
 {
-const COLORS='465356 e60035 ff3553 d7b868 d2b37e e77b32 ff9621 11975e 4788ed c53647 e52837 ffca12 2869e6'.split(' ')
-const ROUNDS=[['First round',[0,1,2,3]],['Quarterfinals',[4,5,6,7]],['Semifinals',[8,9]],['National Championship',[10]]]
+// ---------- Teams & look ----------
+const AB=['','G','U','ND','WF','TX','TN','M','BYU','IU','TT','I','BSU']
+const COL='8694aa ba0c2f cc0000 0c2340 1d1d1b bf5700 ff8200 005030 002e5d 990000 cc0000 1a1a1a 0033a0'.split(' ')
+const TXT=['','#fff','#fff','#c99700','#9e7e38','#fff','#fff','#f47321','#fff','#fff','#fff','#ffcd00','#fff']
+const R=['First round','Quarterfinals','Semifinals','Championship'],RI=[[0,1,2,3],[4,5,6,7],[8,9],[10]]
 const $=id=>document.getElementById(id)
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';')
 const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{v==null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){}}}
 const blank=()=>Array(11).fill(0)
-const pairs=p=>[[8,9],[5,12],[7,10],[6,11],...[1,4,2,3].map((s,i)=>[s,p[i]]),[p[4],p[5]],[p[6],p[7]],[p[8],p[9]]]
-const when=ms=>new Date(ms).toLocaleString([], {weekday:'short',month:'short',day:'numeric',hour:'numeric',minute:'2-digit',timeZoneName:'short'})
+const pairs=p=>[[8,9],[5,12],[7,10],[6,11],[1,p[0]],[4,p[1]],[2,p[2]],[3,p[3]],[p[4],p[5]],[p[6],p[7]],[p[8],p[9]]]
+const MT={timeZone:'America/Denver'}
+const when=ms=>new Date(ms).toLocaleString('en-US',{...MT,weekday:'short',month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}).replace(':00','')
+const day=ms=>new Date(ms).toLocaleString('en-US',{...MT,month:'short',day:'numeric'})
 
-let S=null                      // server state
-let me=null                     // {name,pin,entry}
-let tab=location.hash=='#admin'?'admin':'picks'
-let draft=null,dirty=false      // bracket being edited
-let viewing=null                // leaderboard: name being viewed
-let adminPw='',adminRes=null,armed=''
+function helmet(t){
+  if(!t)return '<svg viewBox="0 0 120 88" aria-hidden="true"><path d="M13 63C-3 31 18 4 51 4Q91 4 97 42L75 45L65 78L26 73Z" fill="#dfe4ea" stroke="#b7c0cc" stroke-width="3" stroke-dasharray="6 5"/><text x="47" y="52" text-anchor="middle" fill="#9aa5b4" font-family="Georgia" font-weight="bold" font-size="28">?</text></svg>'
+  let a=AB[t],fs=a.length>2?19:a.length>1?24:30
+  return '<svg viewBox="0 0 120 88" aria-hidden="true"><path d="M13 63C-3 31 18 4 51 4Q91 4 97 42L75 45L65 78L26 73Z" fill="#'+COL[t]+'" stroke="#14233e" stroke-width="3"/><path d="M47 5Q52 30 49 74" stroke="'+TXT[t]+'" stroke-width="5" fill="none" opacity=".55"/><path d="M20 30Q38 0 76 17Q45 11 20 30" fill="#fff" opacity=".32"/><path d="M70 51L101 52L112 78L86 82L60 66M79 54L84 80M73 65H106" stroke="#8596ab" stroke-width="5" stroke-linejoin="round" fill="none"/><circle cx="63" cy="63" r="5" fill="#e2eaf3"/><text x="31" y="55" text-anchor="middle" fill="'+TXT[t]+'" font-family="Georgia" font-weight="bold" font-size="'+fs+'">'+a+'</text></svg>'
+}
+const mark=t=>'<span class="mark" style="background:#'+COL[t]+';color:'+TXT[t]+'">'+AB[t]+'</span>'
+const brand='<div class="brand"><svg viewBox="0 0 50 38" aria-hidden="true"><path fill="#ff713e" d="M0 20L17 1H50L31 22H19L11 33H0L22 8H17L6 20Z"/><path fill="#fff" d="M24 26H35L29 34H18Z"/></svg>Fourth <b>&amp;</b> Goal</div>'
+const ball='<svg class="art" viewBox="0 0 320 160" aria-hidden="true"><g transform="rotate(-28 160 80)"><path d="M5 60H86M30 90H86M0 110H91" stroke="#ff7539" stroke-width="7"/><path d="M68 81Q164 -38 292 81Q178 197 68 81" fill="#ff733b" stroke="#101f39" stroke-width="6"/><path d="M110 44V117M250 47V115" stroke="#fff6df" stroke-width="13"/><path d="M71 81H289" stroke="#a83514" stroke-width="3"/><path d="M143 80H217M153 69V91M171 69V91M189 69V91M207 69V91" stroke="#fff6df" stroke-width="7" stroke-linecap="round"/></g></svg>'
+const hero=(k,title,sub)=>'<div class="banner"><small>'+k+'</small><h1>'+title+'</h1><p>'+sub+'</p>'+ball+'</div>'
+function progress(n,of,label){return '<div>'+n+' of '+of+' '+label+'<div class="progress">'+Array.from({length:of},(_,i)=>'<i class="'+(i<n?'fill':'')+'"></i>').join('')+'</div></div>'}
+
+// ---------- State ----------
+let S=null,loadedAt=Date.now(),me=null,tab=location.hash=='#admin'?3:0,round=null,pending=null
+let draft=null,dirty=false,adminPw='',adminRes=null,armed='',treeScroll={}
 try{let m=JSON.parse(store.get('pool-me'));if(m&&m.name&&m.pin)me={name:m.name,pin:m.pin,entry:null}}catch(e){}
-
-function say(t,err){let n=$('notice');n.textContent=t||'';n.className=err?'err':''}
+const nowMs=()=>S.now+(Date.now()-loadedAt)
+const locked=()=>S&&nowMs()>=S.bracketLock
+let toastT
+function say(t,err){let n=$('toast');n.textContent=t||'';n.className='toast'+(err?' err':'');clearTimeout(toastT);if(t)toastT=setTimeout(()=>n.textContent='',4200)}
 async function api(path,body){
   let r=await fetch(path,body?{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)}:{cache:'no-store'})
   let j={};try{j=await r.json()}catch(e){}
-  if(!r.ok){let e=new Error(j.error||'Something went wrong. Try again.');e.status=r.status;e.data=j;throw e}
+  if(!r.ok){let e=new Error(j.error||'Something went wrong. Try again.');e.data=j;throw e}
   return j
 }
-const locked=()=>S&&S.now+(Date.now()-loadedAt)>=S.bracketLock
-let loadedAt=Date.now()
 async function refresh(){
-  try{S=await api('/api/state');loadedAt=Date.now()}catch(e){if(!S){$('view').innerHTML='<p>Couldn’t reach the pool. Refresh to try again.</p>'};return}
-  if(me&&!me.entry)await signIn(me.name,me.pin,false,true)
-  else draw()
+  try{S=await api('/api/state');loadedAt=Date.now()}catch(e){if(!S)$('app').innerHTML='<p>Couldn’t reach the pool. Refresh to try again.</p>';return}
+  if(round==null){let r=RI.findIndex(ix=>ix.some(i=>S.games[i].matchup&&!S.games[i].winner));round=r<0?3:r}
+  if(me&&!me.entry)await signIn(me.name,me.pin,false,true);else render()
 }
-
-// ---------- Signing in ----------
 async function signIn(name,pin,create,quiet){
   try{
     let j=await api('/api/login',{name,pin,create})
-    me={name:j.entry.name,pin,entry:j.entry};store.set('pool-me',JSON.stringify({name:me.name,pin}))
-    draft=(j.entry.bracket||blank()).slice();dirty=false
-    if(!quiet)say(j.created?'You’re in, '+me.name+'. Make your picks below.':'Welcome back, '+me.name+'.')
+    me={name:j.entry.name,pin,entry:j.entry};store.set('pool-me',JSON.stringify({name:me.name,pin}));store.set('pool-last',me.name)
+    draft=(j.entry.bracket||blank()).slice();dirty=false;pending=null
+    if(!quiet)say(j.created?'You’re in! Start with your full bracket.':'Welcome back, '+me.name+'.')
+    if(locked()&&tab==0&&!j.entry.bracket)tab=1
   }catch(e){
-    if(e.data&&e.data.canCreate&&!quiet){pending={name,pin};draw();return}
+    if(e.data&&e.data.canCreate&&!quiet){pending={name,pin};render();return}
     if(quiet){me=null;store.set('pool-me',null)}else say(e.message,true)
   }
-  draw()
+  render()
 }
-let pending=null
-function signOut(){me=null;draft=null;pending=null;store.set('pool-me',null);say('Signed out.');draw()}
+window.signOut=()=>{if(dirty&&!confirmLeave())return;me=null;draft=null;dirty=false;store.set('pool-me',null);render()}
+function confirmLeave(){say('Save your bracket first — you have unsaved picks.',true);return false}
+window.go=n=>{if(n!=0&&dirty)say('Your bracket isn’t saved yet. Tap Save bracket.',true);tab=n;render();scrollTo(0,0)}
 
-// ---------- Bracket grid ----------
-function bracketHTML(p,opts){
-  // opts: {edit, onPick:'fn name', results (for marks), mode:'pick'|'results'}
-  let g=pairs(p),res=opts.results||blank()
-  return '<div class="grid">'+ROUNDS.map(([title,idx],k)=>'<div class="round"><h3>'+title.replace('National ','')+'<b>'+2**k+' PT</b></h3>'
-    +idx.map(i=>'<div class="slot">'+g[i].map(t=>{
-      let cls=!t?'empty':p[i]==t?'picked':'',mark=''
-      if(t&&p[i]==t&&opts.mode!='results'&&res[i]){mark=res[i]==t?' ✓':' ✕';if(res[i]!=t)cls+=' wrong'}
-      if(t&&p[i]==t&&opts.mode=='results')mark=' ✓'
-      let can=opts.edit&&!g[i].includes(0)
-      return '<button class="team '+cls+'" '+(can?'onclick="'+opts.onPick+'('+i+','+t+')"':'disabled')+'><span class="seed">'+(t||'–')+'</span><span class="chip" style="background:#'+COLORS[t]+'"></span>'+(t?S.teams[t]:'TBD')+mark+'</button>'
-    }).join('')+'</div>').join('')
-    +(k==3?'<div class="kicker" style="margin-top:8px">Champion · '+(p[10]?S.teams[p[10]]:'—')+'</div>':'')+'</div>').join('')+'</div>'
+// ---------- Bracket tree (left to right) ----------
+function tree(p,o){
+  // o: {edit, fn, results, mode:'pick'|'results', id}
+  let g=pairs(p),res=o.results||blank()
+  let cols=R.map((name,k)=>'<div class="col'+(k==3&&!o.champ?' last':'')+'" data-k="'+k+'"><div class="row"><small>'+name+'</small><small>'+(o.mode=='results'?'':(2**k*(o.weight||1))+' pts')+'</small></div><div class="slots">'
+    +RI[k].map(i=>'<div class="pair"><div class="gname">'+esc(S.games[i].name.replace('First round · ',''))+' · '+day(S.games[i].kickoff)+'</div>'+g[i].map((t,x)=>{
+      if(!t)return '<button class="pick tbd" disabled>'+(i<8?'First-round winner':i<10?'Quarterfinal winner':'Semifinal winner')+'</button>'
+      let cls=p[i]==t?'chosen':''
+      if(o.mode!='results'&&p[i]==t&&res[i])cls=res[i]==t?'chosen right':'chosen wrong'
+      if(o.mode=='results'&&p[i]==t)cls='chosen right'
+      let can=o.edit&&!g[i].includes(0)
+      return '<button class="pick '+cls+(res[i]==t&&o.mode!='results'?' won':'')+'" '+(can?'onclick="'+o.fn+'('+i+','+t+')"':'disabled')+' aria-pressed="'+(p[i]==t)+'">'+mark(t)+'<span class="seed">'+t+'</span>'+esc(S.teams[t])+'</button>'
+    }).join('')+'</div>').join('')+'</div></div>').join('')
+  if(o.champ)cols+='<div class="col last"><div class="row"><small>'+(o.champLabel||'Champion')+'</small></div><div class="slots"><div class="champ"><small>'+(o.champLabel||'Champion')+'</small>'+helmet(p[10])+'<strong>'+(p[10]?esc(S.teams[p[10]]):'TBD')+'</strong></div></div></div>'
+  return '<p class="swipe">Swipe left for the next round →</p><div class="tree" id="'+(o.id||'tree')+'">'+cols+'</div>'
 }
+function keepScroll(id){let t=$(id);if(t){t.scrollLeft=treeScroll[id]||0;t.onscroll=()=>{treeScroll[id]=t.scrollLeft}}}
 function cascade(p,i,t){p[i]=p[i]==t?0:t;for(let j=i+1;j<11;j++){let a=pairs(p)[j];if(a.includes(0)||!a.includes(p[j]))p[j]=0}}
-window.pickBracket=(i,t)=>{if(locked())return;cascade(draft,i,t);dirty=true;say('');draw()}
+// After finishing a round on a phone, slide to the next one.
+function advance(id,i){let k=i<4?0:i<8?1:i<10?2:3,done=RI[k].every(j=>draft[j]),t=$(id);if(done&&t&&t.scrollWidth>t.clientWidth+20){let c=t.querySelector('[data-k="'+(k+1)+'"]')||t.lastElementChild;setTimeout(()=>t.scrollTo({left:c.offsetLeft-t.offsetLeft,behavior:'smooth'}),250)}}
+window.pickB=(i,t)=>{if(locked())return;cascade(draft,i,t);dirty=true;render();advance('tree',i)}
 window.saveBracket=async()=>{
-  if(draft.includes(0))return say('Pick a winner for all 11 games first.',true)
-  try{let j=await api('/api/bracket',{name:me.name,pin:me.pin,bracket:draft});me.entry=j.entry;dirty=false;say('Bracket saved. You can change it until '+when(S.bracketLock)+'.');refresh()}catch(e){say(e.message,true)}
+  if(draft.includes(0))return say('Pick all 11 games, through the champion.',true)
+  try{let j=await api('/api/bracket',{name:me.name,pin:me.pin,bracket:draft});me.entry=j.entry;dirty=false;say('Bracket saved! You can change it until '+when(S.bracketLock)+' MT.');refresh()}catch(e){say(e.message,true)}
 }
-window.pickRound=async(i,t)=>{
-  let cur=(me.entry.rounds||{})[i],team=cur==t?0:t
-  try{let j=await api('/api/round',{name:me.name,pin:me.pin,game:i,team});me.entry=j.entry;say(team?'Locked in '+S.teams[team]+' for the '+S.games[i].name+'.':'Pick cleared.');draw()}catch(e){say(e.message,true);refresh()}
-}
+window.resetDraft=()=>{draft=(me.entry.bracket||blank()).slice();dirty=false;render()}
 
-// ---------- Views ----------
-function tabs(){
-  let t=[['picks','My picks'],['board','Leaderboard'],['how','How it works']]
-  if(tab=='admin')t.push(['admin','Admin'])
-  $('tabs').innerHTML=t.map(([k,l])=>'<button class="'+(tab==k?'active':'')+'" onclick="go(\''+k+'\')">'+l+'</button>').join('')
-  $('me').innerHTML=me&&me.entry?esc(me.name)+' · <button class="ghost" style="min-height:0;padding:4px" onclick="signOut()">Sign out</button>':''
-}
-window.go=k=>{if(tab=='picks'&&dirty&&k!='picks')say('Your bracket has unsaved changes.',true);else say('');tab=k;viewing=null;armed='';draw();scrollTo(0,0)}
-
-function drawPicks(){
-  if(!me||!me.entry){
-    let p=pending
-    return '<h2>Join the pool</h2><p>Pick a name and a 4-digit PIN. Use the same name and PIN to come back on any device.</p>'
-      +'<form class="card form" onsubmit="event.preventDefault();doLogin()"><label>Name<input id="nm" maxlength="24" autocomplete="nickname" value="'+esc(p?p.name:store.get('pool-last')||'')+'"></label><label>4-digit PIN<input id="pn" inputmode="numeric" pattern="\\d{4}" maxlength="4" autocomplete="off" value="'+esc(p?p.pin:'')+'"></label><button class="go">Continue</button></form>'
-      +(p?'<div class="card"><p style="margin-top:0">There’s no entry for <b>'+esc(p.name)+'</b> yet. Create it with this PIN? Write the PIN down, since you’ll need it to make round picks later.</p><div class="row"><button class="go" onclick="doCreate()">Create my entry</button><button class="ghost" onclick="pending=null;draw()">Change name</button></div></div>':'')
-      +'<p>Already joined? Enter the same name and PIN to see and change your picks.</p>'
-  }
-  let e=me.entry,L=locked(),res=S.results
+function viewBracket(){
+  let e=me.entry,L=locked(),n=draft.filter(Boolean).length
+  if(L&&!e.bracket)return hero('Bracket closed','Full bracket','Brackets locked at the first kickoff. You can still score with <b>round picks</b> on every remaining game.')+'<button class="cta" onclick="go(1)">Go to round picks →</button>'
   let mine=S.entries.find(x=>x.name==e.name)
-  let out='<div class="row"><h2>'+esc(e.name)+'</h2>'+(mine?'<span class="push pts">'+mine.total+' <small>pts</small></span>':'')+'</div>'
-  // Full bracket
-  out+='<div class="card"><div class="row"><div><div class="kicker">Full bracket · points ×'+S.weights.bracket+'</div><p style="margin:4px 0 0">'
-    +(L?(e.bracket?'Locked at the first kickoff. Green checks are correct picks.':'Brackets locked at the first kickoff, so this entry has round picks only.')
-       :'Pick every game through the title game. You can change it until <b>'+when(S.bracketLock)+'</b>.')+'</p></div></div>'
-  if(!(L&&!e.bracket))out+=bracketHTML(L?e.bracket:draft,{edit:!L,onPick:'pickBracket',results:res})
-    +(L?'':'<div class="row" style="margin-top:14px"><span>'+draft.filter(Boolean).length+' / 11 picked'+(dirty?' · <b>unsaved changes</b>':e.bracket?' · saved':'')+'</span><button class="go push" onclick="saveBracket()" '+(dirty||!e.bracket?'':'disabled')+'>Save bracket</button></div>')
-  out+='</div>'
-  // Round picks
-  out+='<div class="card"><div class="kicker">Round-by-round picks · points ×'+S.weights.rounds+'</div><p style="margin:4px 0 0">Pick each game once its matchup is set. Each pick locks at that game’s kickoff, and everyone’s picks show on the leaderboard after kickoff.</p>'
-  out+=ROUNDS.map(([title,idx],k)=>'<h3 style="margin-top:20px">'+title+'<b>'+2**k+' PT each</b></h3><div class="games">'+idx.map(i=>{
-    let g=S.games[i],m=g.matchup,pick=(e.rounds||{})[i]||0,open=m&&!g.started
-    let status=g.winner?(pick?(pick==g.winner?'✓ Correct':'✕ Missed'):'Final'):g.started?'Locked · in progress':m?'Locks '+when(g.kickoff):'Waiting on earlier games'
-    return '<div class="game"><div class="meta"><span>'+esc(g.name)+'</span><span>'+status+'</span></div>'
-      +(m?m.map(t=>{let cls=pick==t?'picked':'';if(g.winner&&pick==t&&g.winner!=t)cls+=' wrong';return '<button class="team '+cls+'" '+(open?'onclick="pickRound('+i+','+t+')"':'disabled')+'><span class="seed">'+t+'</span><span class="chip" style="background:#'+COLORS[t]+'"></span>'+S.teams[t]+(g.winner==t?' 🏆':'')+'</button>'}).join('')
-        :'<button class="team empty" disabled>TBD</button><button class="team empty" disabled>TBD</button>')+'</div>'
-  }).join('')+'</div>').join('')
-  return out+'</div>'
-}
-window.doLogin=()=>{let n=$('nm').value.trim(),p=$('pn').value.trim();if(!n)return say('Enter your name.',true);if(!/^\d{4}$/.test(p))return say('Your PIN is 4 digits.',true);store.set('pool-last',n);pending=null;signIn(n,p,false)}
-window.doCreate=()=>{let p=pending;pending=null;signIn(p.name,p.pin,true)}
-
-function drawBoard(){
-  let list=S.entries,L=locked()
-  if(viewing){
-    let e=list.find(x=>x.name==viewing)
-    if(!e){viewing=null;return drawBoard()}
-    let rp=Object.entries(e.rounds)
-    return '<div class="row"><button onclick="viewing=null;draw()">← Leaderboard</button><h2>'+esc(e.name)+'</h2><span class="push pts">'+e.total+' <small>pts</small></span></div>'
-      +'<p>Bracket '+e.bracketPts+' pts · Round picks '+e.roundPts+' pts</p>'
-      +(e.bracket?bracketHTML(e.bracket,{results:S.results}):'<p>'+(L?'No full bracket for this entry.':'Brackets are revealed at the first kickoff.')+'</p>')
-      +'<h3 style="margin-top:22px">Round picks so far</h3>'+(rp.length?'<div class="games">'+rp.map(([i,t])=>{let g=S.games[i];return '<div class="game"><div class="meta"><span>'+esc(g.name)+'</span><span>'+(g.winner?(g.winner==t?'✓':'✕'):'Pending')+'</span></div><button class="team picked" disabled><span class="seed">'+t+'</span><span class="chip" style="background:#'+COLORS[t]+'"></span>'+S.teams[t]+'</button></div>'}).join('')+'</div>':'<p>Round picks show here after each game kicks off.</p>')
-  }
-  let rank=e=>1+list.filter(x=>x.total>e.total||x.total==e.total&&x.bracketPts>e.bracketPts).length
-  return '<div class="row"><h2>Leaderboard</h2><span class="push" style="color:var(--dim)">'+list.length+' entered</span></div>'
-    +'<p>'+(L?'Tap a name to see their picks.':'Brackets stay hidden until the first kickoff, '+when(S.bracketLock)+'.')+'</p>'
-    +'<div class="board">'+(list.map(e=>'<div class="line"><span class="rank">#'+rank(e)+'</span><button class="who" onclick="viewing=this.dataset.n;draw()" data-n="'+esc(e.name)+'">'+esc(e.name)+'<small>'
-      +(L?(e.champion?'Champion: '+S.teams[e.champion]:'Round picks only'):(e.hasBracket?'Bracket in':'No bracket yet'))+' · Bracket '+e.bracketPts+' · Rounds '+e.roundPts+'</small></button><span class="pts">'+e.total+' <small>pts</small></span></div>').join('')
-      ||'<p>No entries yet. Be the first on My picks.</p>')+'</div>'
+  return hero('Double points · 56 possible','Full bracket',L?'Locked at the first kickoff. Green = right so far'+(mine?', <b>'+mine.bracketPts+' bracket points</b>':'')+'.':'Pick every winner through the champion by <b>'+when(S.bracketLock)+' MT</b>. Tap a team to advance it.')
+    +tree(L?e.bracket:draft,{edit:!L,fn:'pickB',results:S.results,weight:2,champ:true,champLabel:'Your champion'})
+    +(L?'':'<div class="row bottom">'+progress(n,11,'picked')+'<span>'+(dirty?'<small style="color:#ffb38f">Unsaved changes</small> ':e.bracket?'<small>Saved ✓</small> ':'')+(dirty&&e.bracket?'<button class="bare" style="color:#c1cde2;margin-right:10px" onclick="resetDraft()">Undo</button>':'')+'<button class="cta" onclick="saveBracket()" '+(dirty||!e.bracket?'':'disabled')+'>Save bracket</button></span></div>')
 }
 
-function drawHow(){
-  let w=S.weights,maxB=28*w.bracket,maxR=28*w.rounds
-  return '<h2>How it works</h2><div class="card how"><ol>'
-    +'<li><b>Join</b> with your name and a 4-digit PIN. Use the same name and PIN on any device.</li>'
-    +'<li><b>Full bracket:</b> pick all 11 games through the title game before the first kickoff ('+when(S.bracketLock)+'). Correct picks earn 1, 2, 4 and 8 points by round, <b>doubled</b>. That’s '+maxB+' points max.</li>'
-    +'<li><b>Round-by-round:</b> once each matchup is set, pick the winner before that game kicks off. Same 1-2-4-8 points, not doubled: '+maxR+' points max.</li>'
-    +'<li><b>Results</b> come in automatically from ESPN shortly after each game ends.</li><li><b>Total</b> = bracket points + round points ('+(maxB+maxR)+' max). Ties are broken by bracket points.</li>'
-    +'<li>Missed the bracket deadline? You can still join and play the round picks.</li>'
-    +'</ol></div><h3 style="margin-top:22px">Schedule</h3>'
-    +'<div class="games">'+S.games.map(g=>'<div class="game"><div class="meta"><span>'+esc(g.name)+'</span><span>'+(g.winner?'Final':g.started?'Kicked off':'')+'</span></div>'+when(g.kickoff)+(g.matchup?'<br><b>'+S.teams[g.matchup[0]]+'</b> vs <b>'+S.teams[g.matchup[1]]+'</b>':'')+'</div>').join('')+'</div>'
+// ---------- Round picks ----------
+window.setRound=k=>{round=k;render()}
+window.pickR=async(i,t)=>{
+  let cur=(me.entry.rounds||{})[i],team=cur==t?0:t
+  try{let j=await api('/api/round',{name:me.name,pin:me.pin,game:i,team});me.entry=j.entry;say(team?S.teams[team]+' locked in for the '+S.games[i].name.replace('First round · ','')+' game.':'Pick cleared.');render()}catch(e){say(e.message,true);refresh()}
+}
+window.fillFromBracket=async()=>{
+  let b=me.entry.bracket,n=0;if(!b)return
+  for(let i of RI[round]){let g=S.games[i];if(g.matchup&&!g.started&&!(me.entry.rounds||{})[i]&&g.matchup.includes(b[i])){try{let j=await api('/api/round',{name:me.name,pin:me.pin,game:i,team:b[i]});me.entry=j.entry;n++}catch(e){}}}
+  say(n?'Filled '+n+' pick'+(n>1?'s':'')+' from your bracket.':'Nothing to fill — your bracket teams aren’t in these matchups.');render()
+}
+function viewRounds(){
+  let e=me.entry,ix=RI[round],rp=e.rounds||{}
+  let open=ix.filter(i=>S.games[i].matchup&&!S.games[i].started),made=ix.filter(i=>rp[i]).length,known=ix.filter(i=>S.games[i].matchup).length
+  let chips='<div class="chips">'+R.map((r,k)=>'<button class="'+(round==k?'sel':'')+(RI[k].every(i=>S.games[i].winner)?' done':'')+'" onclick="setRound('+k+')">'+r+'</button>').join('')+'</div>'
+  let sub=known?'Tap a winner. Each game locks at kickoff. All times MT.':round==1?'Georgia, Utah, Notre Dame and Wake Forest have byes. Their opponents are set when the first round ends.':round==2?'Matchups open when the quarterfinals finish.':'The title game opens after the semifinals.'
+  let cards=ix.map((i,x)=>{let g=S.games[i],m=g.matchup||[0,0],pick=rp[i]||0
+    let state=g.winner?(pick?(pick==g.winner?'<span class="note">✓ Correct · +'+S.points[i]+'</span>':'<span class="warn">✕ Missed</span>'):'Final'):g.started?'Locked · in progress':g.matchup?'Locks '+when(g.kickoff):'Waiting on earlier games'
+    return '<div class="card"><div class="row"><strong>'+when(g.kickoff)+'</strong><small>'+esc(g.name.replace('First round · ',''))+' · '+S.points[i]+' pt'+(S.points[i]>1?'s':'')+'</small></div><div class="game">'
+      +m.map((t,k)=>{let cls=pick&&pick==t?'chosen':'';if(g.winner&&pick==t)cls=g.winner==t?'chosen right':'chosen wrong'
+        return '<button class="team '+cls+(k?' flip':'')+'" aria-pressed="'+(pick==t)+'" '+(t&&g.matchup&&!g.started?'onclick="pickR('+i+','+t+')"':'disabled')+'>'+helmet(t)+'<span>'+(t?t+' '+esc(S.teams[t])+(g.winner==t?' 🏆':''):'TBD')+'</span></button>'}).join('<small>vs</small>')
+      +'</div><div class="locked">'+state+'</div></div>'}).join('')
+  let canFill=e.bracket&&ix.some(i=>{let g=S.games[i];return g.matchup&&!g.started&&!rp[i]&&g.matchup.includes(e.bracket[i])})
+  return hero('Round picks · 28 possible',R[round],sub)+chips+'<div class="grid">'+cards+'</div>'
+    +'<div class="row bottom">'+progress(made,ix.length,'picked this round')+(canFill?'<button class="cta" onclick="fillFromBracket()">Fill from bracket</button>':open.length&&made<known?'<small>'+(known-made)+' still open</small>':round<3?'<button class="cta" onclick="setRound('+(round+1)+')">'+R[round+1]+' →</button>':'<button class="cta" onclick="go(2)">Leaderboard →</button>')+'</div>'
 }
 
-function drawAdmin(){
-  if(!adminPw)return '<h2>Admin</h2><form class="card form" onsubmit="event.preventDefault();adminLogin()"><label style="grid-column:1/3">Admin password<input id="apw" type="password" autocomplete="current-password"></label><button class="go">Open</button></form>'
-  if(!adminRes)adminRes=S.results.slice()
-  let changed=adminRes.join()!=S.results.join()
-  let a=S.auto||{}
-  return '<h2>Admin · results</h2><p>'+(a.on?'Winners fill in automatically from ESPN a few minutes after each game ends'+(a.lastCheck?' (last checked '+when(a.lastCheck)+')':'')+'. '+(a.error?'<b style="color:var(--red)">Last ESPN check failed: '+esc(a.error)+'.</b> ':'')+'You only need this page to fix a mistake: ':'')+'Tap each winner, then Save. Changing an earlier winner clears games that depended on it.</p>'
-    +bracketHTML(adminRes,{edit:true,onPick:'pickResult',mode:'results'})
-    +'<div class="row" style="margin-top:14px"><span>'+adminRes.filter(Boolean).length+' / 11 decided'+(changed?' · <b>unsaved</b>':'')+'</span><button class="go push" onclick="saveResults()" '+(changed?'':'disabled')+'>Save results</button></div>'
-    +'<h2 style="margin-top:30px">Entries · '+S.entries.length+'</h2><p>Reset a forgotten PIN or remove a duplicate.</p>'
-    +S.entries.map(e=>'<div class="line"><span style="flex:1 1 140px">'+esc(e.name)+' <small style="color:var(--dim)">'+(e.hasBracket?'bracket in':'no bracket')+'</small></span><input style="width:110px;flex:0 0 110px" inputmode="numeric" maxlength="4" placeholder="New PIN" data-n="'+esc(e.name)+'"><button onclick="resetPin(this)">Set PIN</button><button class="del" data-n="'+esc(e.name)+'" onclick="removeEntry(this)">'+(armed==e.name?'Tap again to remove':'Remove')+'</button></div>').join('')
+// ---------- Leaderboard ----------
+function viewBoard(){
+  let list=S.entries,L=locked(),rank=e=>1+list.filter(x=>x.total>e.total||x.total==e.total&&x.bracketPts>e.bracketPts).length
+  let decided=S.results.filter(Boolean).length
+  return hero(list.length+' player'+(list.length==1?'':'s')+' · '+decided+' of 11 games final','Leaderboard','Bracket + round points. Bracket points break ties.'+(L?' Tap a player to see their picks.':' Brackets are revealed at the first kickoff.'))
+    +'<article><table><tr><th>Player</th><th>Bracket</th><th>Rounds</th><th>Total</th></tr>'
+    +(list.map(e=>'<tr class="'+(me&&e.name==me.name?'me ':'')+(L?'tap':'')+'" '+(L?'onclick="showPlayer(this.dataset.n)" data-n="'+esc(e.name)+'"':'')+'><td><strong><span class="rank">'+rank(e)+'</span>'+esc(e.name)+'</strong><small>'+(L?(e.champion?'Champion: '+esc(S.teams[e.champion]):'Round picks only'):(e.hasBracket?'Bracket in':'No bracket yet'))+'</small></td><td>'+e.bracketPts+'</td><td>'+e.roundPts+'</td><td><strong>'+e.total+'</strong></td></tr>').join('')
+      ||'<tr><td colspan="4">No entries yet. Share the link to get the pool going.</td></tr>')
+    +'</table></article>'
 }
-window.adminLogin=async()=>{let pw=$('apw').value;try{await api('/api/admin/check',{password:pw});adminPw=pw;adminRes=null;say('');draw()}catch(e){say(e.message,true)}}
-window.pickResult=(i,t)=>{cascade(adminRes,i,t);draw()}
+window.showPlayer=n=>{
+  let e=S.entries.find(x=>x.name==n);if(!e)return
+  let rp=Object.entries(e.rounds||{})
+  $('modal').className='wide'
+  $('modal').innerHTML='<div class="row"><h2>'+esc(e.name)+'</h2><span class="big" style="font-size:26px">'+e.total+' pts</span></div><p>Bracket '+e.bracketPts+' · Rounds '+e.roundPts+'</p>'
+    +(e.bracket?tree(e.bracket,{results:S.results,weight:2,champ:true,id:'ptree'}):'<p>No full bracket for this player.</p>')
+    +'<h2 style="font-size:20px;margin-top:18px">Round picks</h2>'+(rp.length?'<p>'+rp.map(([i,t])=>{let w=S.games[i].winner;return esc(S.games[i].name.replace('First round · ',''))+': <b>'+esc(S.teams[t])+'</b>'+(w?(w==t?' ✓':' ✕'):'')}).join(' · ')+'</p>':'<p>Round picks show up here after each game kicks off.</p>')
+    +'<button class="cta" onclick="modal.close()">Close</button>'
+  $('modal').showModal()
+}
+
+// ---------- Rules ----------
+window.rules=()=>{
+  $('modal').className=''
+  $('modal').innerHTML='<h2>Two ways to score</h2><p>Pick all 11 games before the first kickoff ('+(S?when(S.bracketLock)+' MT':'Dec 18')+'). Then pick each real matchup as it’s set; each game locks at kickoff.</p><table><tr><th>Correct pick</th><th>Bracket</th><th>Round</th></tr>'+R.map((r,i)=>'<tr><td>'+r+'</td><td>'+2**(i+1)+'</td><td>'+2**i+'</td></tr>').join('')+'<tr><td><b>Maximum</b></td><td><b>56</b></td><td><b>28</b></td></tr></table><p>84 points possible. Bracket points break ties. Missed the bracket? You can still play every remaining game. Results come in automatically from ESPN after each game.</p><button class="cta" onclick="modal.close()">Got it</button>'
+  $('modal').showModal()
+}
+
+// ---------- Admin ----------
+window.adminLogin=async()=>{let pw=$('apw').value;try{await api('/api/admin/check',{password:pw});adminPw=pw;adminRes=null;render()}catch(e){say(e.message,true)}}
+window.pickA=(i,t)=>{cascade(adminRes,i,t);render()}
 window.saveResults=async()=>{try{await api('/api/admin/results',{password:adminPw,results:adminRes});say('Results saved.');adminRes=null;refresh()}catch(e){say(e.message,true)}}
 window.resetPin=async b=>{let inp=b.previousElementSibling,n=inp.dataset.n;try{await api('/api/admin/pin',{password:adminPw,name:n,pin:inp.value.trim()});say('PIN for '+n+' changed.');inp.value=''}catch(e){say(e.message,true)}}
-window.removeEntry=async b=>{let n=b.dataset.n;if(armed!=n){armed=n;draw();return}armed='';try{await api('/api/admin/remove',{password:adminPw,name:n});say('Removed '+n+'.');refresh()}catch(e){say(e.message,true)}}
-
-function draw(){
-  if(!S)return
-  tabs()
-  $('view').innerHTML=tab=='board'?drawBoard():tab=='how'?drawHow():tab=='admin'?drawAdmin():drawPicks()
+window.removeEntry=async b=>{let n=b.dataset.n;if(armed!=n){armed=n;render();return}armed='';try{await api('/api/admin/remove',{password:adminPw,name:n});say('Removed '+n+'.');refresh()}catch(e){say(e.message,true)}}
+function viewAdmin(){
+  if(!adminPw)return '<form onsubmit="event.preventDefault();adminLogin()"><small>Pool host</small><h1>Admin</h1><label>Admin password<input id="apw" type="password" autocomplete="current-password" required></label><button class="cta">Open admin →</button></form>'
+  if(!adminRes)adminRes=S.results.slice()
+  let a=S.auto||{},changed=adminRes.join()!=S.results.join()
+  return hero('Pool host','Results',a.on?'Winners fill in automatically from ESPN a few minutes after each game'+(a.lastCheck?' (last checked '+when(a.lastCheck)+' MT)':'')+'. Use this only to fix a mistake.'+(a.error?' <b>Last ESPN check failed: '+esc(a.error)+'</b>':''):'Tap each winner, then save.')
+    +tree(adminRes,{edit:true,fn:'pickA',mode:'results',id:'atree'})
+    +'<div class="row bottom">'+progress(adminRes.filter(Boolean).length,11,'decided')+'<span>'+(changed?'<small style="color:#ffb38f">Unsaved</small> ':'')+'<button class="cta" onclick="saveResults()" '+(changed?'':'disabled')+'>Save results</button></span></div>'
+    +'<article style="margin-top:22px"><h2>Players · '+S.entries.length+'</h2>'+(S.entries.map(e=>'<div class="adminrow"><span><b>'+esc(e.name)+'</b> <small>'+(e.hasBracket?'bracket in':'no bracket')+'</small></span><input inputmode="numeric" maxlength="4" placeholder="New PIN" data-n="'+esc(e.name)+'"><button class="ghost" onclick="resetPin(this)">Set PIN</button><button class="del" data-n="'+esc(e.name)+'" onclick="removeEntry(this)">'+(armed==e.name?'Tap again to remove':'Remove')+'</button></div>').join('')||'<p>No players yet.</p>')+'</article>'
 }
-window.draw=draw;window.signOut=signOut
-Object.defineProperty(window,'pending',{get:()=>pending,set:v=>{pending=v}})
-Object.defineProperty(window,'viewing',{get:()=>viewing,set:v=>{viewing=v}})
-addEventListener('hashchange',()=>{if(location.hash=='#admin'){tab='admin';draw()}})
+
+// ---------- Sign in ----------
+window.doLogin=f=>{let n=f.player.value.trim(),p=f.pin.value.trim();if(!/^\d{4}$/.test(p))return say('Your PIN is 4 digits.',true);signIn(n,p,false)}
+window.doCreate=()=>{let p=pending;signIn(p.name,p.pin,true)}
+function viewJoin(){
+  if(pending)return '<form onsubmit="event.preventDefault();doCreate()"><small>New player</small><h1>Join as '+esc(pending.name)+'?</h1><p>There’s no entry with that name yet. Create one with the PIN you entered. Write it down — you’ll need it to make round picks later and on other devices.</p><button class="cta">Create my entry →</button><button type="button" class="bare" style="width:100%;margin-top:8px" onclick="pending=null;render()">Use a different name</button></form>'
+  return '<form onsubmit="event.preventDefault();doLogin(this)"><small>College football · 2026–27</small><h1>Join the pool</h1><p>New? Pick a name and a 4-digit PIN. Returning? Use the same name and PIN.</p><label>Name<input name="player" required maxlength="24" autocomplete="nickname" value="'+esc(store.get('pool-last')||'')+'"></label><label>4-digit PIN<input name="pin" type="password" inputmode="numeric" required pattern="[0-9]{4}" maxlength="4" placeholder="••••" autocomplete="off"></label><button class="cta">Continue →</button><p style="margin:14px 0 0;font-size:14px">Brackets lock '+when(S.bracketLock)+' MT. <button type="button" class="bare" style="color:#d4501f;min-height:0;padding:0" onclick="go(2)">See the leaderboard</button></p></form>'
+}
+
+// ---------- Render ----------
+function render(){
+  if(!S)return
+  let signed=me&&me.entry,tabs=['Full bracket','Round picks','Leaderboard'];if(tab==3)tabs.push('Admin')
+  $('top').innerHTML='<div class="bar">'+brand+(signed?'<button class="bare" style="color:#c9d3e3;font-weight:500" onclick="signOut()"><span class="hide">'+esc(me.name)+' · </span>Sign out</button>':'')+'</div>'
+    +((signed||tab>=2)?'<nav>'+tabs.map((s,i)=>'<button class="'+(i==tab?'on':'')+'" onclick="go('+i+')">'+s+'</button>').join('')+'</nav>':'')
+  $('app').innerHTML=tab==3?viewAdmin():tab==2?viewBoard():!signed?viewJoin():tab==1?viewRounds():viewBracket()
+  keepScroll('tree');keepScroll('atree')
+}
+Object.defineProperty(window,'pending',{get:()=>pending,set:v=>{pending=v},configurable:true})
+window.render=render
+addEventListener('hashchange',()=>{if(location.hash=='#admin'){tab=3;render()}})
 addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue=''}})
 refresh()
-setInterval(()=>{if(!dirty&&!(tab=='admin'&&adminRes&&adminRes.join()!=S.results.join())&&document.visibilityState=='visible')refresh()},30000)
+setInterval(()=>{if(!dirty&&document.visibilityState=='visible'&&!(tab==3&&adminRes&&adminRes.join()!=S.results.join())&&!$('modal').open)refresh()},30000)
 }
 </script>
 </body>
