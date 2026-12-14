@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fourth & Goal • Playoff Pool</title>
+<meta name="description" content="College Football Playoff pool: pick a full bracket, then pick each game round by round.">
+<style>
+:root{color-scheme:dark;--bg:#10191c;--card:#1a2629;--btn:#243236;--line:#354243;--ink:#f5f5ee;--dim:#afbfbe;--lime:#c7fa59;--red:#ff8a8a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0 auto;background:var(--bg);color:var(--ink);font:16px/1.5 Arial,Helvetica,sans-serif;max-width:1240px;padding:0 4% 60px;overflow-x:clip}
+header,nav,.line,.row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header{padding:22px 0;border-bottom:1px solid var(--line);font-weight:900;letter-spacing:1px}
+header .me{margin-left:auto;font-weight:400;letter-spacing:0;color:var(--dim);font-size:14px}
+button,input{font:inherit;color:inherit;background:var(--btn);padding:12px 14px;border:none;border-radius:8px;font-weight:bold;min-height:44px}
+input{font-weight:400;font-size:16px;width:100%}
+button{cursor:pointer}button:hover:not(:disabled){outline:1px solid var(--lime)}button:focus-visible,input:focus-visible{outline:2px solid var(--lime);outline-offset:2px}
+button:disabled{cursor:default}
+.go{background:var(--lime);color:#102020}.ghost{background:none;color:var(--dim);font-weight:400}.del{background:none;color:var(--red);font-weight:400}
+h1{font:italic 900 clamp(40px,7vw,80px)/1 Arial,Helvetica,sans-serif;letter-spacing:-.05em;margin:12px 0}
+h2{font-size:24px;margin:8px 0 4px}
+b,.kicker{color:var(--lime)}
+.kicker,h3{font:bold 12px Arial,sans-serif;letter-spacing:1.4px;text-transform:uppercase}
+.hero{padding:30px 0 26px;background:repeating-linear-gradient(105deg,transparent 0 28px,#ffffff0a 29px 30px)}
+.hero p{margin:0;color:var(--dim)}
+nav{border-bottom:1px solid #394643;margin-bottom:20px;gap:0}
+nav button{color:#adbab9;background:none;border-radius:0;border-bottom:3px solid transparent}
+nav button.active{border-color:var(--lime);color:#fff}
+p{color:var(--dim)}
+.card{margin-top:18px;padding:18px;background:var(--card);border-radius:12px}
+.line{margin-top:10px;padding:14px 16px;background:var(--card);border-radius:12px}
+.push{margin-left:auto}
+#notice{position:sticky;bottom:12px;margin:16px 0 0;padding:0;color:var(--lime);font-weight:bold;z-index:5}#notice:not(:empty){padding:12px 16px;background:#0b1214;border:1px solid var(--line);border-radius:10px;box-shadow:0 6px 24px #0008}
+#notice.err{color:var(--red)}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:26px;margin-top:10px}
+.round{display:flex;flex-direction:column}
+.slot{flex:1;display:grid;align-content:center;position:relative;min-height:112px}
+.slot:after{content:"";position:absolute;right:-26px;width:26px;height:1px;background:#475554;top:50%}
+.round:last-child .slot:after{display:none}
+.team{text-align:left;display:flex;align-items:center;gap:9px;border-radius:7px 7px 0 0;padding:10px;width:100%}
+.team+.team{border-radius:0 0 7px 7px;border-top:1px solid var(--bg)}
+.seed{font:12px monospace;width:18px;color:#abb8b9}
+.chip{width:11px;height:20px;border-radius:3px;transform:skew(-12deg);flex:none}
+.picked{background:var(--lime);color:#102020}.picked .seed{color:inherit}
+.wrong{opacity:.55;text-decoration:line-through}
+.empty{color:#839092;font-weight:400;background:var(--card)}
+h3{display:flex;justify-content:space-between;margin:0 0 4px}
+.games{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px;margin-top:10px}
+.game{background:var(--card);border-radius:12px;padding:14px}
+.game .meta{font-size:13px;color:var(--dim);margin-bottom:8px;display:flex;justify-content:space-between;gap:8px}
+.board .line{gap:10px}
+.rank{width:34px;color:var(--lime);font-weight:900}
+.who{flex:1 1 140px;text-align:left;background:none;padding:6px 0;min-height:0}
+.who small{display:block;color:var(--dim);font-weight:400;font-size:13px}
+.pts{font:900 22px Arial;margin-left:auto}
+.pts small{font:400 12px Arial;color:var(--dim)}
+.form{display:grid;grid-template-columns:2fr 1fr auto;gap:10px;align-items:end;max-width:640px}
+label{font-size:13px;color:var(--dim);display:grid;gap:4px}
+.how li{margin:6px 0;color:var(--dim)}
+@media(max-width:850px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.slot:after{display:none}}
+@media(max-width:580px){.grid{display:block}nav button{padding:10px 8px;font-size:15px}.slot{min-height:100px}.form{grid-template-columns:1fr 1fr}.form button{grid-column:1/-1}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header><b>◈</b> FOURTH & GOAL <span class="me" id="me"></span></header>
+<section class="hero"><div class="kicker">College football &nbsp;/&nbsp; 2026–27</div><h1>PLAYOFF POOL</h1><p>Full bracket counts double · plus round-by-round picks · one champion</p></section>
+<nav id="tabs"></nav>
+<main id="view"><p>Loading the pool…</p></main>
+<p id="notice" role="status"></p>
+<script>
+{
+const COLORS='465356 e60035 ff3553 d7b868 d2b37e e77b32 ff9621 11975e 4788ed c53647 e52837 ffca12 2869e6'.split(' ')
+const ROUNDS=[['First round',[0,1,2,3]],['Quarterfinals',[4,5,6,7]],['Semifinals',[8,9]],['National Championship',[10]]]
+const $=id=>document.getElementById(id)
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';')
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{v==null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){}}}
+const blank=()=>Array(11).fill(0)
+const pairs=p=>[[8,9],[5,12],[7,10],[6,11],...[1,4,2,3].map((s,i)=>[s,p[i]]),[p[4],p[5]],[p[6],p[7]],[p[8],p[9]]]
+const when=ms=>new Date(ms).toLocaleString([], {weekday:'short',month:'short',day:'numeric',hour:'numeric',minute:'2-digit',timeZoneName:'short'})
+
+let S=null                      // server state
+let me=null                     // {name,pin,entry}
+let tab=location.hash=='#admin'?'admin':'picks'
+let draft=null,dirty=false      // bracket being edited
+let viewing=null                // leaderboard: name being viewed
+let adminPw='',adminRes=null,armed=''
+try{let m=JSON.parse(store.get('pool-me'));if(m&&m.name&&m.pin)me={name:m.name,pin:m.pin,entry:null}}catch(e){}
+
+function say(t,err){let n=$('notice');n.textContent=t||'';n.className=err?'err':''}
+async function api(path,body){
+  let r=await fetch(path,body?{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)}:{cache:'no-store'})
+  let j={};try{j=await r.json()}catch(e){}
+  if(!r.ok){let e=new Error(j.error||'Something went wrong. Try again.');e.status=r.status;e.data=j;throw e}
+  return j
+}
+const locked=()=>S&&S.now+(Date.now()-loadedAt)>=S.bracketLock
+let loadedAt=Date.now()
+async function refresh(){
+  try{S=await api('/api/state');loadedAt=Date.now()}catch(e){if(!S){$('view').innerHTML='<p>Couldn’t reach the pool. Refresh to try again.</p>'};return}
+  if(me&&!me.entry)await signIn(me.name,me.pin,false,true)
+  else draw()
+}
+
+// ---------- Signing in ----------
+async function signIn(name,pin,create,quiet){
+  try{
+    let j=await api('/api/login',{name,pin,create})
+    me={name:j.entry.name,pin,entry:j.entry};store.set('pool-me',JSON.stringify({name:me.name,pin}))
+    draft=(j.entry.bracket||blank()).slice();dirty=false
+    if(!quiet)say(j.created?'You’re in, '+me.name+'. Make your picks below.':'Welcome back, '+me.name+'.')
+  }catch(e){
+    if(e.data&&e.data.canCreate&&!quiet){pending={name,pin};draw();return}
+    if(quiet){me=null;store.set('pool-me',null)}else say(e.message,true)
+  }
+  draw()
+}
+let pending=null
+function signOut(){me=null;draft=null;pending=null;store.set('pool-me',null);say('Signed out.');draw()}
+
+// ---------- Bracket grid ----------
+function bracketHTML(p,opts){
+  // opts: {edit, onPick:'fn name', results (for marks), mode:'pick'|'results'}
+  let g=pairs(p),res=opts.results||blank()
+  return '<div class="grid">'+ROUNDS.map(([title,idx],k)=>'<div class="round"><h3>'+title.replace('National ','')+'<b>'+2**k+' PT</b></h3>'
+    +idx.map(i=>'<div class="slot">'+g[i].map(t=>{
+      let cls=!t?'empty':p[i]==t?'picked':'',mark=''
+      if(t&&p[i]==t&&opts.mode!='results'&&res[i]){mark=res[i]==t?' ✓':' ✕';if(res[i]!=t)cls+=' wrong'}
+      if(t&&p[i]==t&&opts.mode=='results')mark=' ✓'
+      let can=opts.edit&&!g[i].includes(0)
+      return '<button class="team '+cls+'" '+(can?'onclick="'+opts.onPick+'('+i+','+t+')"':'disabled')+'><span class="seed">'+(t||'–')+'</span><span class="chip" style="background:#'+COLORS[t]+'"></span>'+(t?S.teams[t]:'TBD')+mark+'</button>'
+    }).join('')+'</div>').join('')
+    +(k==3?'<div class="kicker" style="margin-top:8px">Champion · '+(p[10]?S.teams[p[10]]:'—')+'</div>':'')+'</div>').join('')+'</div>'
+}
+function cascade(p,i,t){p[i]=p[i]==t?0:t;for(let j=i+1;j<11;j++){let a=pairs(p)[j];if(a.includes(0)||!a.includes(p[j]))p[j]=0}}
+window.pickBracket=(i,t)=>{if(locked())return;cascade(draft,i,t);dirty=true;say('');draw()}
+window.saveBracket=async()=>{
+  if(draft.includes(0))return say('Pick a winner for all 11 games first.',true)
+  try{let j=await api('/api/bracket',{name:me.name,pin:me.pin,bracket:draft});me.entry=j.entry;dirty=false;say('Bracket saved. You can change it until '+when(S.bracketLock)+'.');refresh()}catch(e){say(e.message,true)}
+}
+window.pickRound=async(i,t)=>{
+  let cur=(me.entry.rounds||{})[i],team=cur==t?0:t
+  try{let j=await api('/api/round',{name:me.name,pin:me.pin,game:i,team});me.entry=j.entry;say(team?'Locked in '+S.teams[team]+' for the '+S.games[i].name+'.':'Pick cleared.');draw()}catch(e){say(e.message,true);refresh()}
+}
+
+// ---------- Views ----------
+function tabs(){
+  let t=[['picks','My picks'],['board','Leaderboard'],['how','How it works']]
+  if(tab=='admin')t.push(['admin','Admin'])
+  $('tabs').innerHTML=t.map(([k,l])=>'<button class="'+(tab==k?'active':'')+'" onclick="go(\''+k+'\')">'+l+'</button>').join('')
+  $('me').innerHTML=me&&me.entry?esc(me.name)+' · <button class="ghost" style="min-height:0;padding:4px" onclick="signOut()">Sign out</button>':''
+}
+window.go=k=>{if(tab=='picks'&&dirty&&k!='picks')say('Your bracket has unsaved changes.',true);else say('');tab=k;viewing=null;armed='';draw();scrollTo(0,0)}
+
+function drawPicks(){
+  if(!me||!me.entry){
+    let p=pending
+    return '<h2>Join the pool</h2><p>Pick a name and a 4-digit PIN. Use the same name and PIN to come back on any device.</p>'
+      +'<form class="card form" onsubmit="event.preventDefault();doLogin()"><label>Name<input id="nm" maxlength="24" autocomplete="nickname" value="'+esc(p?p.name:store.get('pool-last')||'')+'"></label><label>4-digit PIN<input id="pn" inputmode="numeric" pattern="\\d{4}" maxlength="4" autocomplete="off" value="'+esc(p?p.pin:'')+'"></label><button class="go">Continue</button></form>'
+      +(p?'<div class="card"><p style="margin-top:0">There’s no entry for <b>'+esc(p.name)+'</b> yet. Create it with this PIN? Write the PIN down, since you’ll need it to make round picks later.</p><div class="row"><button class="go" onclick="doCreate()">Create my entry</button><button class="ghost" onclick="pending=null;draw()">Change name</button></div></div>':'')
+      +'<p>Already joined? Enter the same name and PIN to see and change your picks.</p>'
+  }
+  let e=me.entry,L=locked(),res=S.results
+  let mine=S.entries.find(x=>x.name==e.name)
+  let out='<div class="row"><h2>'+esc(e.name)+'</h2>'+(mine?'<span class="push pts">'+mine.total+' <small>pts</small></span>':'')+'</div>'
+  // Full bracket
+  out+='<div class="card"><div class="row"><div><div class="kicker">Full bracket · points ×'+S.weights.bracket+'</div><p style="margin:4px 0 0">'
+    +(L?(e.bracket?'Locked at the first kickoff. Green checks are correct picks.':'Brackets locked at the first kickoff, so this entry has round picks only.')
+       :'Pick every game through the title game. You can change it until <b>'+when(S.bracketLock)+'</b>.')+'</p></div></div>'
+  if(!(L&&!e.bracket))out+=bracketHTML(L?e.bracket:draft,{edit:!L,onPick:'pickBracket',results:res})
+    +(L?'':'<div class="row" style="margin-top:14px"><span>'+draft.filter(Boolean).length+' / 11 picked'+(dirty?' · <b>unsaved changes</b>':e.bracket?' · saved':'')+'</span><button class="go push" onclick="saveBracket()" '+(dirty||!e.bracket?'':'disabled')+'>Save bracket</button></div>')
+  out+='</div>'
+  // Round picks
+  out+='<div class="card"><div class="kicker">Round-by-round picks · points ×'+S.weights.rounds+'</div><p style="margin:4px 0 0">Pick each game once its matchup is set. Each pick locks at that game’s kickoff, and everyone’s picks show on the leaderboard after kickoff.</p>'
+  out+=ROUNDS.map(([title,idx],k)=>'<h3 style="margin-top:20px">'+title+'<b>'+2**k+' PT each</b></h3><div class="games">'+idx.map(i=>{
+    let g=S.games[i],m=g.matchup,pick=(e.rounds||{})[i]||0,open=m&&!g.started
+    let status=g.winner?(pick?(pick==g.winner?'✓ Correct':'✕ Missed'):'Final'):g.started?'Locked · in progress':m?'Locks '+when(g.kickoff):'Waiting on earlier games'
+    return '<div class="game"><div class="meta"><span>'+esc(g.name)+'</span><span>'+status+'</span></div>'
+      +(m?m.map(t=>{let cls=pick==t?'picked':'';if(g.winner&&pick==t&&g.winner!=t)cls+=' wrong';return '<button class="team '+cls+'" '+(open?'onclick="pickRound('+i+','+t+')"':'disabled')+'><span class="seed">'+t+'</span><span class="chip" style="background:#'+COLORS[t]+'"></span>'+S.teams[t]+(g.winner==t?' 🏆':'')+'</button>'}).join('')
+        :'<button class="team empty" disabled>TBD</button><button class="team empty" disabled>TBD</button>')+'</div>'
+  }).join('')+'</div>').join('')
+  return out+'</div>'
+}
+window.doLogin=()=>{let n=$('nm').value.trim(),p=$('pn').value.trim();if(!n)return say('Enter your name.',true);if(!/^\d{4}$/.test(p))return say('Your PIN is 4 digits.',true);store.set('pool-last',n);pending=null;signIn(n,p,false)}
+window.doCreate=()=>{let p=pending;pending=null;signIn(p.name,p.pin,true)}
+
+function drawBoard(){
+  let list=S.entries,L=locked()
+  if(viewing){
+    let e=list.find(x=>x.name==viewing)
+    if(!e){viewing=null;return drawBoard()}
+    let rp=Object.entries(e.rounds)
+    return '<div class="row"><button onclick="viewing=null;draw()">← Leaderboard</button><h2>'+esc(e.name)+'</h2><span class="push pts">'+e.total+' <small>pts</small></span></div>'
+      +'<p>Bracket '+e.bracketPts+' pts · Round picks '+e.roundPts+' pts</p>'
+      +(e.bracket?bracketHTML(e.bracket,{results:S.results}):'<p>'+(L?'No full bracket for this entry.':'Brackets are revealed at the first kickoff.')+'</p>')
+      +'<h3 style="margin-top:22px">Round picks so far</h3>'+(rp.length?'<div class="games">'+rp.map(([i,t])=>{let g=S.games[i];return '<div class="game"><div class="meta"><span>'+esc(g.name)+'</span><span>'+(g.winner?(g.winner==t?'✓':'✕'):'Pending')+'</span></div><button class="team picked" disabled><span class="seed">'+t+'</span><span class="chip" style="background:#'+COLORS[t]+'"></span>'+S.teams[t]+'</button></div>'}).join('')+'</div>':'<p>Round picks show here after each game kicks off.</p>')
+  }
+  let rank=e=>1+list.filter(x=>x.total>e.total||x.total==e.total&&x.bracketPts>e.bracketPts).length
+  return '<div class="row"><h2>Leaderboard</h2><span class="push" style="color:var(--dim)">'+list.length+' entered</span></div>'
+    +'<p>'+(L?'Tap a name to see their picks.':'Brackets stay hidden until the first kickoff, '+when(S.bracketLock)+'.')+'</p>'
+    +'<div class="board">'+(list.map(e=>'<div class="line"><span class="rank">#'+rank(e)+'</span><button class="who" onclick="viewing=this.dataset.n;draw()" data-n="'+esc(e.name)+'">'+esc(e.name)+'<small>'
+      +(L?(e.champion?'Champion: '+S.teams[e.champion]:'Round picks only'):(e.hasBracket?'Bracket in':'No bracket yet'))+' · Bracket '+e.bracketPts+' · Rounds '+e.roundPts+'</small></button><span class="pts">'+e.total+' <small>pts</small></span></div>').join('')
+      ||'<p>No entries yet. Be the first on My picks.</p>')+'</div>'
+}
+
+function drawHow(){
+  let w=S.weights,maxB=28*w.bracket,maxR=28*w.rounds
+  return '<h2>How it works</h2><div class="card how"><ol>'
+    +'<li><b>Join</b> with your name and a 4-digit PIN. Use the same name and PIN on any device.</li>'
+    +'<li><b>Full bracket:</b> pick all 11 games through the title game before the first kickoff ('+when(S.bracketLock)+'). Correct picks earn 1, 2, 4 and 8 points by round, <b>doubled</b>. That’s '+maxB+' points max.</li>'
+    +'<li><b>Round-by-round:</b> once each matchup is set, pick the winner before that game kicks off. Same 1-2-4-8 points, not doubled: '+maxR+' points max.</li>'
+    +'<li><b>Total</b> = bracket points + round points ('+(maxB+maxR)+' max). Ties are broken by bracket points.</li>'
+    +'<li>Missed the bracket deadline? You can still join and play the round picks.</li>'
+    +'</ol></div><h3 style="margin-top:22px">Schedule</h3>'
+    +'<div class="games">'+S.games.map(g=>'<div class="game"><div class="meta"><span>'+esc(g.name)+'</span><span>'+(g.winner?'Final':g.started?'Kicked off':'')+'</span></div>'+when(g.kickoff)+(g.matchup?'<br><b>'+S.teams[g.matchup[0]]+'</b> vs <b>'+S.teams[g.matchup[1]]+'</b>':'')+'</div>').join('')+'</div>'
+}
+
+function drawAdmin(){
+  if(!adminPw)return '<h2>Admin</h2><form class="card form" onsubmit="event.preventDefault();adminLogin()"><label style="grid-column:1/3">Admin password<input id="apw" type="password" autocomplete="current-password"></label><button class="go">Open</button></form>'
+  if(!adminRes)adminRes=S.results.slice()
+  let changed=adminRes.join()!=S.results.join()
+  return '<h2>Admin · results</h2><p>Tap each winner as games finish, then Save. Changing an earlier winner clears games that depended on it.</p>'
+    +bracketHTML(adminRes,{edit:true,onPick:'pickResult',mode:'results'})
+    +'<div class="row" style="margin-top:14px"><span>'+adminRes.filter(Boolean).length+' / 11 decided'+(changed?' · <b>unsaved</b>':'')+'</span><button class="go push" onclick="saveResults()" '+(changed?'':'disabled')+'>Save results</button></div>'
+    +'<h2 style="margin-top:30px">Entries · '+S.entries.length+'</h2><p>Reset a forgotten PIN or remove a duplicate.</p>'
+    +S.entries.map(e=>'<div class="line"><span style="flex:1 1 140px">'+esc(e.name)+' <small style="color:var(--dim)">'+(e.hasBracket?'bracket in':'no bracket')+'</small></span><input style="width:110px;flex:0 0 110px" inputmode="numeric" maxlength="4" placeholder="New PIN" data-n="'+esc(e.name)+'"><button onclick="resetPin(this)">Set PIN</button><button class="del" data-n="'+esc(e.name)+'" onclick="removeEntry(this)">'+(armed==e.name?'Tap again to remove':'Remove')+'</button></div>').join('')
+}
+window.adminLogin=async()=>{let pw=$('apw').value;try{await api('/api/admin/check',{password:pw});adminPw=pw;adminRes=null;say('');draw()}catch(e){say(e.message,true)}}
+window.pickResult=(i,t)=>{cascade(adminRes,i,t);draw()}
+window.saveResults=async()=>{try{await api('/api/admin/results',{password:adminPw,results:adminRes});say('Results saved.');adminRes=null;refresh()}catch(e){say(e.message,true)}}
+window.resetPin=async b=>{let inp=b.previousElementSibling,n=inp.dataset.n;try{await api('/api/admin/pin',{password:adminPw,name:n,pin:inp.value.trim()});say('PIN for '+n+' changed.');inp.value=''}catch(e){say(e.message,true)}}
+window.removeEntry=async b=>{let n=b.dataset.n;if(armed!=n){armed=n;draw();return}armed='';try{await api('/api/admin/remove',{password:adminPw,name:n});say('Removed '+n+'.');refresh()}catch(e){say(e.message,true)}}
+
+function draw(){
+  if(!S)return
+  tabs()
+  $('view').innerHTML=tab=='board'?drawBoard():tab=='how'?drawHow():tab=='admin'?drawAdmin():drawPicks()
+}
+window.draw=draw;window.signOut=signOut
+Object.defineProperty(window,'pending',{get:()=>pending,set:v=>{pending=v}})
+Object.defineProperty(window,'viewing',{get:()=>viewing,set:v=>{viewing=v}})
+addEventListener('hashchange',()=>{if(location.hash=='#admin'){tab='admin';draw()}})
+addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue=''}})
+refresh()
+setInterval(()=>{if(!dirty&&!(tab=='admin'&&adminRes&&adminRes.join()!=S.results.join())&&document.visibilityState=='visible')refresh()},30000)
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+{
+  "name": "playoff-pool",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Fourth & Goal — College Football Playoff pool with full-bracket and round-by-round picks",
+  "main": "server.js",
+  "scripts": { "start": "node server.js" },
+  "engines": { "node": ">=18" },
+  "dependencies": { "express": "^4.21.2", "pg": "^8.13.1" }
+}
