@@ -18,12 +18,9 @@ Late joiners can still play the round picks.
 1. **Put these files in a GitHub repo.** On github.com, click **New repository** (private is fine), then **uploading an existing file**, and drag in everything in this folder.
 2. **In Render, click New → Blueprint** and choose that repo. Render reads `render.yaml` and creates:
    - `playoff-pool`, the website
-   - `playoff-pool-db`, a Postgres database, which is connected automatically
 
-   When asked for **ADMIN_PASSWORD**, choose one with at least 6 characters.
-3. **Upgrade the database before it expires.** Free Render databases expire 30 days after you create them, and the pool runs through Jan 25. In Render, open `playoff-pool-db` → **Settings**, change the instance type to the smallest paid plan, and do it before day 30.
-   - Free alternative: create a free Postgres database at neon.tech. Paste its connection string as `DATABASE_URL` on the `playoff-pool` service, then delete the Render database.
-4. **(Optional) Use your own address.** On `playoff-pool`, go to **Settings → Custom Domains** and add `pool.anthonydressen.com`. Render then shows a CNAME record. Add it in Cloudflare under DNS for anthonydressen.com.
+   When asked, set **ADMIN_PASSWORD** (at least 6 characters) and **DATABASE_URL** (a free Postgres connection string from neon.tech).
+3. **(Optional) Use your own address.** On `playoff-pool`, go to **Settings → Custom Domains** and add `pool.anthonydressen.com`. Render then shows a CNAME record. Add it in Cloudflare under DNS for anthonydressen.com.
 
 Notes
 - Free Render web services go to sleep when idle, so the first visit after a quiet spell can take up to a minute to load.
