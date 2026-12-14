@@ -1,4 +1,4 @@
-# Render Blueprint: New > Blueprint, pick this repo. Creates the site and its database.
+# Render Blueprint: New > Blueprint, pick this repo. Creates the site; the database is Neon (DATABASE_URL).
 services:
   - type: web
     name: playoff-pool
